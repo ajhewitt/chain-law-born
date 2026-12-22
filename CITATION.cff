@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Born rule without probabilities"
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/ajhewitt/chain-law-born"
+authors:
+  - family-names: Hewitt
+    given-names: Alastair
+    affiliation: "antÉ – Institute for Research in Anticipatory Systems"
+    email: hewitt@ante.institute
+    orcid: "https://orcid.org/0009-0005-0373-993X"
+keywords:
+  - Born rule
+  - amplitude
+  - chain law
+  - retrodiction
+  - comparative plausibility
+  - reconstruction of quantum theory
+preferred-citation:
+  type: article
+  title: "The Born rule without probabilities"
+  status: preprint
+  year: 2026
+  authors:
+    - family-names: Hewitt
+      given-names: Alastair
+      orcid: "https://orcid.org/0009-0005-0373-993X"

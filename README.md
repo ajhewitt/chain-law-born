@@ -1,0 +1,44 @@
+# The Born rule without probabilities
+
+Alastair Hewitt (antÉ – Institute for Research in Anticipatory Systems), version 1.0, December 2026.
+
+This repository holds the paper and the script that accompanies it:
+
+- `chain_law_born_rule.tex`: the LaTeX source, a single file in the class `amsart` with no external figures;
+- `chain_law_born_rule.pdf`: the compiled paper;
+- `anc/`: the ancillary script and its recorded runs; `anc/README.txt` says what the script checks, maps the statements of the paper to it, and gives the commands;
+- `sn/`: the same paper in the Springer Nature journal template, generated from the source by `sn/make_sn.py`; `sn/README.md` explains how.
+
+An observer finds a system in a state a and has a record of an earlier state r. If she had tested in between for a state that a excludes, and had still found a, the answer would have been no. The state that this answer would have left of r is implied between r and a. The paper shows that on a Hilbert space of dimension at least three this relation, which is defined by exclusion alone, carries the amplitudes and the Born rule. Two sequences of states with the same ends have the same amplitude exactly when they are related by inserting and deleting implied states and cancelling common parts. If an observer ranks such sequences by plausibility, so that comparisons do not depend on what comes before or after, implied states make no difference, a detour always costs, and an advantage tells in the long run, then her ranking is the one by Born probability. Neither numerical probabilities nor additivity are assumed. The space need not be assumed either. If every exclusion leaves a state and four states exclude one another, these rules and a bound on two alternatives give the space: the states are a dense set of rays of a real, complex or quaternionic Hilbert space.
+
+The paper builds on *Transition probabilities with the chain law fix the scalars of a Hermitian space*, version 2.2 ([ajhewitt/chain-law-hermitian](https://github.com/ajhewitt/chain-law-hermitian), [doi:10.5281/zenodo.25033266](https://doi.org/10.5281/zenodo.25033266)), *Transition probabilities on orthocomplemented projective planes*, version 2.2 ([ajhewitt/chain-law-planes](https://github.com/ajhewitt/chain-law-planes), [doi:10.5281/zenodo.25033319](https://doi.org/10.5281/zenodo.25033319)), and *A trichotomy for the chain law on orthocomplemented projective planes*, version 1.0 ([ajhewitt/chain-law-trichotomy](https://github.com/ajhewitt/chain-law-trichotomy), [doi:10.5281/zenodo.25506379](https://doi.org/10.5281/zenodo.25506379)), and cites them by the numbers of those versions.
+
+## Running the check
+
+The script checks the identities that the proofs use and the examples of the paper; it does not test the proofs. It needs Python 3 and only the standard library, and all arithmetic is exact:
+
+```
+cd anc
+python3 -I -B born_rule_check.py
+python3 -I -B born_rule_check.py --mutate
+```
+
+The script ends by reporting whether its checks passed, and `anc/born_rule_check_run.txt` holds the recorded runs.
+
+## Building the PDF
+
+Run `pdflatex chain_law_born_rule.tex` three times, for the references. The source uses the class `amsart` and the packages `fontenc`, `inputenc`, `lmodern`, `amsmath`, `amssymb`, `amsthm`, `booktabs`, `geometry` and `hyperref`, all part of the standard LaTeX distributions.
+
+## Versions
+
+This is version 1.0. [`CHANGES.md`](CHANGES.md) will list the changes between versions. Each release is archived on Zenodo.
+
+## Licence
+
+The paper and the script are licensed under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0); see [`LICENSE.md`](LICENSE.md).
+
+The class file `sn/sn-jnl.cls` is Springer Nature's and is distributed under the LaTeX Project Public License 1.3c; it is not covered by this licence.
+
+## Contact
+
+Alastair Hewitt, hewitt@ante.institute, ORCID [0009-0005-0373-993X](https://orcid.org/0009-0005-0373-993X).

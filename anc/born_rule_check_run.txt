@@ -1,0 +1,77 @@
+Run: 2026-12-22 03:33 UTC, Python 3.13.18 (standard library only)
+
+$ python3 -I -B born_rule_check.py
+PASS A Q: A1 to A3 on 150 triples
+PASS A Q(i): A1 to A3 on 150 triples
+PASS A quaternions: A1 to A3 on 150 triples
+PASS A quaternions, second involution: A1 to A3 on 150 triples
+PASS B Q: B1 to B3 on 100 pairs of returns
+PASS B Q(i): B1 to B3 on 100 pairs of returns
+PASS B quaternions: B1 to B3 on 100 pairs of returns
+PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
+PASS C1 Q: the return through e+w and e+w lambda, 100 cases
+PASS C1 Q(i): the return through e+w and e+w lambda, 100 cases
+PASS C1 quaternions: the return through e+w and e+w lambda, 100 cases
+PASS C1 quaternions, second involution: the return through e+w and e+w lambda, 100 cases
+PASS C2 Q: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C2 Q(i): Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C2 quaternions: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS D Q: D1 to D3, 100 cases
+PASS D Q(i): D1 to D3, 100 cases
+PASS D quaternions: D1 to D3, 100 cases
+PASS D quaternions, second involution: D1 to D3, 100 cases
+PASS E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
+PASS F1 (R1): the ranking by pi exp(-k) satisfies (R2), 600 cases, and k is additive on returns
+PASS F1 (R1): equal products; PR ties with QR for R = (x,w,x,a) and not for R = (x,a)
+PASS F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
+PASS F3 (R3): on every line one alternative has weight at most 1/2
+PASS F4 (R4): chi separates a return from its reverse, and is trivial on single returns
+PASS F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
+PASS F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
+PASS G  Remark 16: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
+
+28 checks, 0 failed
+exit code 0
+
+$ python3 -I -B born_rule_check.py --mutate
+PASS A Q: A1 to A3 on 150 triples
+PASS A Q(i): A1 to A3 on 150 triples
+PASS A quaternions: A1 to A3 on 150 triples
+PASS A quaternions, second involution: A1 to A3 on 150 triples
+PASS B Q: B1 to B3 on 100 pairs of returns
+PASS B Q(i): B1 to B3 on 100 pairs of returns
+PASS B quaternions: B1 to B3 on 100 pairs of returns
+PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
+PASS C1 Q: the return through e+w and e+w lambda, 100 cases
+PASS C1 Q(i): the return through e+w and e+w lambda, 100 cases
+PASS C1 quaternions: the return through e+w and e+w lambda, 100 cases
+PASS C1 quaternions, second involution: the return through e+w and e+w lambda, 100 cases
+PASS C2 Q: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C2 Q(i): Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C2 quaternions: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS D Q: D1 to D3, 100 cases
+PASS D Q(i): D1 to D3, 100 cases
+PASS D quaternions: D1 to D3, 100 cases
+PASS D quaternions, second involution: D1 to D3, 100 cases
+PASS E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
+PASS F1 (R1): the ranking by pi exp(-k) satisfies (R2), 600 cases, and k is additive on returns
+PASS F1 (R1): equal products; PR ties with QR for R = (x,w,x,a) and not for R = (x,a)
+PASS F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
+PASS F3 (R3): on every line one alternative has weight at most 1/2
+PASS F4 (R4): chi separates a return from its reverse, and is trivial on single returns
+PASS F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
+PASS F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
+PASS G  Remark 16: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
+detected (9) with its two factors interchanged
+detected tau of U followed by V taken as tau_U tau_V
+detected the amplitude in C1 with its factors in the opposite order
+detected nu in place of its image under the involution in Step 1
+detected (R2) if all turns are counted, also those that meet a
+detected a tie of P(x,a) and Q(x,a)
+detected the chain law for 3p^2-2p^3
+detected the weight 1/2 for the detour in Remark 16
+detected sigma_1(p) alone small at y and at y'
+
+28 checks, 0 failed
+9 altered claims, 0 missed
+exit code 0

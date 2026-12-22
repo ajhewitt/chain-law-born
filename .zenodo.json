@@ -1,0 +1,46 @@
+{
+  "title": "The Born rule without probabilities",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Hewitt, Alastair",
+      "affiliation": "antÉ – Institute for Research in Anticipatory Systems",
+      "orcid": "0009-0005-0373-993X"
+    }
+  ],
+  "description": "<p>An observer finds a system in a state a and has a record of an earlier state r. Had she tested in between for a state that a excludes, and still found a, the answer would have been no; the state that this answer would have left of r is implied between r and a. We show that on a Hilbert space of dimension at least three this relation, defined by exclusion alone, carries the amplitudes and the Born rule. Two sequences of states with the same ends have the same amplitude exactly when they are related by inserting and deleting implied states and cancelling common parts. Of two such sequences with different Born probabilities, the less probable is related in this way to the other followed by a detour. So there is only one way to rank the sequences by plausibility if comparisons do not depend on what comes before or after, implied states make no difference and a detour always costs: by Born probability, up to ties that phases can break over the complex numbers. A rule on repetition excludes this. Neither numerical probabilities nor additivity are assumed, and no alternatives are compared. The space need not be assumed either. If every exclusion leaves a state and four states exclude one another, these rules and a bound on two alternatives yield it: the states are a dense set of rays of a Hilbert space over ℝ, ℂ or ℍ, and the sequences are ranked by Born probability.</p>",
+  "notes": "<p>Read the paper (PDF): <a href=\"https://github.com/ajhewitt/chain-law-born/blob/v1.0/chain_law_born_rule.pdf\">chain_law_born_rule.pdf</a></p><p>The record holds the LaTeX source, the compiled PDF, the same paper in Springer Nature's journal template in the folder sn, and the folder anc with the script that checks the identities used in the proofs and the examples of the paper in exact arithmetic, with its recorded runs. Version 1.0, December 2026. Companion papers: <i>Transition probabilities with the chain law fix the scalars of a Hermitian space</i>, <a href=\"https://doi.org/10.5281/zenodo.25033266\">doi:10.5281/zenodo.25033266</a>, <i>Transition probabilities on orthocomplemented projective planes</i>, <a href=\"https://doi.org/10.5281/zenodo.25033319\">doi:10.5281/zenodo.25033319</a>, and <i>A trichotomy for the chain law on orthocomplemented projective planes</i>, <a href=\"https://doi.org/10.5281/zenodo.25506379\">doi:10.5281/zenodo.25506379</a>.</p>",
+  "keywords": [
+    "Born rule",
+    "amplitude",
+    "chain law",
+    "retrodiction",
+    "comparative plausibility",
+    "reconstruction of quantum theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25033266",
+      "relation": "cites",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25033319",
+      "relation": "cites",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25506379",
+      "relation": "cites",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
+}
