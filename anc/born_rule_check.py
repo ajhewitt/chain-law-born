@@ -11,7 +11,8 @@ A  Implied states (Sections 2.2 and 3.4).
      A1  if z is what the exclusion of b leaves of x and u excludes b, then (9) holds, and so (1);
      A2  z satisfies (1) for u and v if and only if v - z q(z)^-1 Phi(z,v) is orthogonal to u, and
          then z is what the exclusion of that vector leaves of v;
-     A3  (1) for u and v is (1) for v and u.
+     A3  (1) for u and v is (1) for v and u;
+     A4  for the projections on the rays, (1) is P_y P_z P_x = P_y P_x.
 B  Amplitudes (Sections 2.2 and 3.3).
      B1  tau does not depend on the vectors chosen for the states between the ends;
      B2  tau of U followed by V is tau_V tau_U, and pi(U) = |tau_U|^2;
@@ -24,6 +25,7 @@ D  Scalars (Section 3.8).
      D2  the return of Step 1 has the amplitude stated there;
      D3  the values of the form in Step 3.
 E  Two observers (proof of Theorem 5): the two values at x and y.
+R  The example of Section 1 with r = (1,1,1) and a = (1,1,-1).
 F  Each rule is needed (Section 4), one part for each rule.
 G  A second system (Remark 16): the weights 1/10, 4/10 and 1/4, and the implied state.
 
@@ -354,65 +356,79 @@ def product4(seq):
     return r
 
 
-def turns(seq):
-    """turns that avoid a: x_{i-1} != x_{i+1}, and none of x_{i-1}, x_i, x_{i+1} is a"""
-    return sum(1 for i in range(1, len(seq) - 1) if A4 not in seq[i - 1:i + 2] and seq[i - 1] != seq[i + 1])
-
-
-def all_turns(seq): return sum(1 for i in range(1, len(seq) - 1) if seq[i - 1] != seq[i + 1])
-
-
 def state4(): return ray(vector("Q(i)", F4))
 
 
-def way_to_a(x, avoid=()):
-    """a sequence from x to a whose second state is not in avoid"""
-    while True:
-        c = state4()
-        if c not in avoid and c not in (x, A4) and F4.phi(x, c) and F4.phi(c, A4):
-            return [x, c, A4]
+def matmul(A, B): return [[sum((x * y for x, y in zip(r, c)), ZERO) for c in zip(*B)] for r in A]
 
 
-def part_f1(count, n=300):
-    """rule (R2) for the ranking by pi exp(-count), and additivity"""
-    ok = True
-    kinds = {"none": 0, "a": 0}
-    while min(kinds.values()) < n:
+def projection(v):
+    """the matrix of the projection on the ray of v, for the standard form"""
+    n = F4.q(v).inv()
+    return [[a * n * b.conj() for b in v] for a in v]
+
+
+def part_a4(n=60):
+    ok, m, yes = True, 0, 0
+    while m < n:
         x, b, t = state4(), state4(), state4()
-        if kinds["none"] >= n:
-            x = A4
-        if x == b or not F4.phi(x, b):
-            continue
         z, y = F4.left(x, b), F4.left(t, b)
-        if not any(y):
+        if not (any(z) and any(y) and F4.phi(x, y)):
             continue
-        z, y = ray(z), ray(y)
-        if y == z or not F4.phi(x, y):
-            continue
-        if A4 in (x, y, z):
-            if not (F4.phi(A4, x) and F4.phi(y, A4)):
-                continue
-            P, R = ([A4, x] if x != A4 else [A4]), ([y, A4] if y != A4 else [A4])
-            kinds["a"] += 1
-        else:
-            P, R = way_to_a(z)[::-1] + [x], way_to_a(y, avoid=(x, z))
-            kinds["none"] += 1
-        one, two = P + R, P + [z] + R
-        ok &= product4(one) == product4(two) and count(one) == count(two)
-    for _ in range(100):
-        U, V = way_to_a(state4()), way_to_a(state4())
-        U, V = [A4] + U if F4.phi(A4, U[0]) and U[0] != A4 else [A4, U[1], A4], [A4, V[1], A4]
-        ok &= count(U + V[1:]) == count(U) + count(V)
-    return ok
+        m += 1
+        for u in (z, state4()):
+            Py, Pu, Px = projection(y), projection(u), projection(x)
+            holds = F4.satisfies1(y, u, x)
+            yes += holds
+            ok &= holds == (matmul(Py, matmul(Pu, Px)) == matmul(Py, Px))
+    return ok and yes >= n
 
 
-def part_f1_fails():
-    e1, e2, e3 = unit(0, 4), unit(1, 4), unit(2, 4)
-    x, w = plus(e1, e2), e2
-    P, Q = [e1, plus(e1, e3), x], [e1, ray(minus(e1, e2)), w, x]
-    R, T = [x, w, x, e1], [x, e1]
-    value = lambda X, Y: (product4(X + Y[1:]), turns(X + Y[1:]))
-    return product4(P) == product4(Q), value(P, R) == value(Q, R), value(P, T) == value(Q, T)
+def part_r():
+    """amplitudes, implied states and the probabilities of Aharonov, Bergmann and Lebowitz"""
+    f = Form(conjugation, [ONE] * 3)
+    e = [unit(i, 3) for i in range(3)]
+    r, a = (ONE, ONE, ONE), (ONE, ONE, H(-1))
+    third = H(Fr(1, 3))
+    amplitude = [f.phi(a, x) * f.phi(x, r) * third for x in e]                 # q(r) = q(a) = 3
+    implied = [f.satisfies1(a, x, r) for x in e]
+    prob = []
+    for x in e:
+        yes, no = (f.phi(a, x) * f.phi(x, r)).norm(), f.phi(a, minus(r, f.proj(r, x))).norm()
+        prob.append(yes / (yes + no))
+    left = f.same(f.left(r, (ZERO, ONE, ONE)), e[0]) and f.same(f.left(r, (ONE, ZERO, ONE)), e[1])
+    exclude = not f.phi(a, (ZERO, ONE, ONE)) and not f.phi(a, (ONE, ZERO, ONE))
+    ok = amplitude == [third, third, ZERO - third] and implied == [True, True, False]
+    return ok and left and exclude and prob == [1, 1, Fr(1, 5)], prob[0] == prob[2]
+
+
+def floor_log2(p):
+    """the greatest integer k with 2^k <= p"""
+    k = 0
+    while Fr(2) ** k > p:
+        k -= 1
+    while Fr(2) ** (k + 1) <= p:
+        k += 1
+    return k
+
+
+def part_f1(n=300):
+    """the ranking by the integer: weakly increasing in pi, negative for detours, and not (R1)"""
+    ok, value = True, []
+    for _ in range(n):
+        U = [A4]
+        while len(U) < 2 or not F4.phi(U[-1], A4):
+            x = state4()
+            if F4.phi(U[-1], x) and x != U[-1]:
+                U.append(x)
+        value.append(product4(U + [A4]) if U[-1] != A4 else product4(U))
+    for p, r in zip(value, value[1:]):
+        ok &= floor_log2(p) < 0 and (p < r or floor_log2(p) >= floor_log2(r))
+    w, h = Fr(4, 5), Fr(1, 2)
+    y, x = plus(A4, scale(unit(1, 4), H(Fr(1, 3)))), plus(A4, scale(unit(1, 4), H(h)))
+    U, V = product4([A4, y, A4]), product4([A4, x, A4])                         # 81/100 and 16/25
+    ok &= floor_log2(U) == floor_log2(V) and floor_log2(U * V) != floor_log2(V * V)
+    return ok and floor_log2(w) == floor_log2(h) == -1, floor_log2(w * w) == floor_log2(h * w)
 
 
 def f3(p): return 3 * p * p - 2 * p ** 3
@@ -427,15 +443,36 @@ def part_f2():
     return shape and chain, f3(born4(x, y)) == f3(born4(x, z)) * f3(born4(z, y))
 
 
-def part_f3(n=200):
-    """on a line through a, one of y and y' has weight at most 1/2 at a"""
-    ok = True
+def exponent3(x):
+    """exponent of 3 in a rational number that is not 0"""
+    k, a, b = 0, x.numerator, x.denominator
+    while a % 3 == 0:
+        a, k = a // 3, k + 1
+    while b % 3 == 0:
+        b, k = b // 3, k - 1
+    return k
+
+
+def part_f3(d=(1, 1, 3, 3), n=1500):
+    """|Phi(u,v)|^2 <= |q(u)| |q(v)| for the 3-adic absolute value, and one of R_y, R_y' ties with I"""
+    form = lambda u, v: sum(c * x * y for c, x, y in zip(d, u, v))
+    vec = lambda: tuple(Fr(rnd.randint(-9, 9), rnd.choice((1, 1, 2, 3, 9))) for _ in d)
+    ok, strict, tied = True, 0, 0
     for _ in range(n):
-        l = nonzero("Q(i)")
-        y, y1 = plus(A4, scale(unit(1, 4), l)), minus(A4, scale(unit(1, 4), l.conj().inv()))
-        ok &= not F4.phi(y, y1) and min(born4(A4, y), born4(A4, y1)) <= Fr(1, 2)
-        ok &= born4(A4, y) + born4(A4, y1) == 1
-    return ok
+        u, v = vec(), vec()
+        if not (form(u, u) and form(v, v) and form(u, v)):
+            continue
+        slack = 2 * exponent3(form(u, v)) - exponent3(form(u, u)) - exponent3(form(v, v))
+        ok &= slack >= 0
+        strict += slack > 0
+        s = form((0,) + v[1:], (0,) + v[1:])                                     # q(w) for w = v - v_1 e_1
+        if s:
+            ok &= max(-exponent3(1 + s), -exponent3(1 + 1 / s)) <= max(0, -exponent3(s), exponent3(s))
+            tied += min(abs(exponent3(1 + s)), abs(exponent3(1 + 1 / s))) == 0
+            ok &= min(abs(exponent3(1 + s)), abs(exponent3(1 + 1 / s))) == 0
+    y = (1, 1, 0, 0)
+    ok &= exponent3(Fr(form(y, y))) == 0
+    return ok and strict > 100 and tied > 100
 
 
 def order_at_2_plus_i(z):
@@ -525,14 +562,16 @@ for kind, f in FORMS:
     d1, d2, d3, _ = part_d(kind, f)
     check(f"D {kind}: D1 to D3, 100 cases", d1 and d2 and d3)
 check("E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other", part_e())
-check("F1 (R1): the ranking by pi exp(-k) satisfies (R2), 600 cases, and k is additive on returns", part_f1(turns))
-same_product, tie, tie_after = part_f1_fails()
-check("F1 (R1): equal products; PR ties with QR for R = (x,w,x,a) and not for R = (x,a)",
-      same_product and tie and not tie_after)
+check("A4: P_y P_z P_x = P_y P_x exactly when (1) holds, 60 implied states and 60 others", part_a4())
+example, same_probability = part_r()
+check("R  Section 1: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5", example)
+f1, tie_after = part_f1()
+check("F1 (R1): the integer is increasing in pi and negative for detours; ties that break when a return follows",
+      f1 and not tie_after)
 shape, multiplicative = part_f2()
 check("F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law",
       shape and not multiplicative)
-check("F3 (R3): on every line one alternative has weight at most 1/2", part_f3())
+check("F3 (R3): no detour beats staying for the 3-adic value, and one of R_y, R_y' ties with I", part_f3())
 check("F4 (R4): chi separates a return from its reverse, and is trivial on single returns", part_f4())
 f5, small = part_f5()
 check("F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states", f5)
@@ -545,8 +584,9 @@ if MUTATE:
     altered("tau of U followed by V taken as tau_U tau_V", part_b(kind, f)[3])
     altered("the amplitude in C1 with its factors in the opposite order", part_c1(*FORMS[3])[1])
     altered("nu in place of its image under the involution in Step 1", part_d(kind, f)[3])
-    altered("(R2) if all turns are counted, also those that meet a", part_f1(all_turns, 60))
-    altered("a tie of P(x,a) and Q(x,a)", tie_after)
+    altered("a tie of returns of weight 16/25 and 2/5 for the integer ranking", tie_after)
+    altered("the 3-adic claim for v_1^2 + 2 v_2^2 + 3 v_3^2 + 3 v_4^2", part_f3((1, 2, 3, 3)))
+    altered("equal probabilities for e_1 and e_3 in the example of Section 1", same_probability)
     altered("the chain law for 3p^2-2p^3", multiplicative)
     altered("the weight 1/2 for the detour in Remark 16", part_g(Fr(1, 2)))
     altered("sigma_1(p) alone small at y and at y'",

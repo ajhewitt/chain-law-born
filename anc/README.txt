@@ -13,6 +13,8 @@ Statement map
 
   Section 2.2, equation (1)    A1 to A3: an implied state satisfies (1); (1) holds exactly when the state
                                is what an exclusion leaves; the order of the two ends does not matter.
+  Section 2.2, projections     A4: (1) is P_y P_z P_x = P_y P_x.
+  Section 1, example           R: r = (1,1,1) and a = (1,1,-1).
   Section 3.3, amplitudes      B1 to B3: they do not depend on representatives, they multiply when one
                                return follows another, and implied states do not change them.
   Section 3.4, equation (9)    A1.
@@ -31,7 +33,8 @@ folder:
   python3 -I -B born_rule_check.py
   python3 -I -B born_rule_check.py --mutate
 
-With --mutate it also runs nine altered versions of the claims it checks: interchanged factors in (9),
-in the product of two amplitudes and in the return of Section 3.4, a missing involution in Step 1, turns
-that meet a, a tie that does not hold, the chain law for 3p^2-2p^3, a wrong weight in Remark 16, and one
-embedding in place of two. Each must be detected; the recorded run includes this.
+With --mutate it also runs ten altered versions of the claims it checks: interchanged factors in (9),
+in the product of two amplitudes and in the return of Section 3.4, a missing involution in Step 1, two
+ties that do not hold, the 3-adic claim for a form with isotropic vectors, the chain law for 3p^2-2p^3,
+a wrong weight in Remark 16, and one embedding in place of two. Each must be detected; the recorded run
+includes this.
