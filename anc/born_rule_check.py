@@ -7,26 +7,33 @@ Scalars. A rational quaternion a+bi+cj+dk; the rational numbers and Q(i) are ins
 are used: conjugation, and x -> j conj(x) j^-1, for which not every value of the form is central.
 Numbers a+b sqrt2 have a class of their own.
 
-A  Implied states (Sections 2.2 and 2.6).
-     A1  if u excludes b, then what the exclusion of b leaves of v is implied between v and u, and
-         (9) holds, and so (1);
-     A2  z satisfies (1) for u and v if and only if v - z q(z)^-1 Phi(z,v), what the exclusion of z
-         leaves of v, is orthogonal to u; and then z is what the exclusion of that vector leaves of v;
+A  Implied states (Sections 2.2, 4.1, 4.2 and 4.6).
+     A1  if u excludes b, then the state that the exclusion of b leaves of v is implied between v and
+         u, and (13) holds, and so (1);
+     A2  z satisfies (1) for u and v if and only if v - z q(z)^-1 Phi(z,v), which the exclusion of z
+         leaves of v, is orthogonal to u; and then the exclusion of that vector leaves z of v;
      A3  (1) for u and v is (1) for v and u;
      A4  for the projections on the rays, (1) is P_y P_z P_x = P_y P_x.
-B  Amplitudes (Sections 2.2 and 2.5).
+T  Turning a step (Lemma 3.1).
+     T1  for s and t orthogonal to e and to each other, r = (s+t) q(s)/(q(s)+q(t)) has the right angle
+         (3), <e+r> is implied between <e> and <e+s>, and the chain law (2) holds;
+     T2  y = <u> is implied between x and m = <u+t> for t orthogonal to x and y, and
+         p(x,m) = p(x,y) p(y,m).
+B  Amplitudes (Sections 4.1, 4.4 and 4.6).
      B1  tau does not depend on the vectors chosen for the states between the ends;
      B2  tau of U followed by V is tau_V tau_U, and pi(U) = |tau_U|^2;
      B3  inserting an implied state does not change tau.
-C  Returns (Section 2.6): the return of Lemma 2.4 has the amplitude zeta (cos h)^(2N), for N = 2 and N = 3.
-D  Scalars (Section 4.4).
-     D1  R_y has the amplitude 1/(1+s), y' is the ray of e - w s^-1, and q(w s^-1) = s^-1;
+N  Nothing has to be cancelled (Section 4.5).
+     N1  the six moves in the proof of Lemma 4.4, with (12), and the two inequalities for the angles;
+     N2  the three implied states in part (i) of the proof of Lemma 4.5.
+D  Scalars (Section 5.4).
+     D1  (a,y,a) has the amplitude 1/(1+s), y' is the ray of e - w s^-1, and q(w s^-1) = s^-1;
      D2  the return of Step 1 has the amplitude stated there;
      D3  the values of the form in Step 3.
-E  Two observers (proof of Theorem 4): the two values at x and y.
-R  The example of Section 7 with r = (1,1,1) and a = (1,1,-1).
-F  Each rule is needed (Section 6): the rankings for (R1), (R2), (R4) and (R5).
-G  A second system (Remark 3.1): the weights 1/10, 4/10 and 1/4, and the implied state.
+E  Two observers (Section 5.6): the two values at x and y.
+R  The example of Sections 2.2 and 7 with x = (1,1,1) and y = (1,1,-1).
+F  Each rule is needed (Section 6): the rankings for (R1), (R4), (R5) and (R6).
+G  A second system (Remark 3.3): the weights 1/10, 4/10 and 1/4, and the implied state.
 
 Run:  python3 -I -B born_rule_check.py            (all checks must pass)
       python3 -I -B born_rule_check.py --mutate   (every altered claim must be detected)
@@ -213,26 +220,106 @@ def nonzero(kind):
             return x
 
 
-# ------------------------------------------------------------------ C, D
-def part_c(kind, n=60):
-    """N = 2: q(w) = 1 and tan 45 = 1. N = 3: q(w) = 3, so that the unit vector is w/sqrt3, with
-    tan 30 = 1/sqrt3 and tan 60 = sqrt3."""
+# ------------------------------------------------------------------ T, N
+def turned(f, e, s, t):
+    """e + r with r = (s+t) q(s)/(q(s)+q(t))"""
+    l = f.q(s).c[0] / (f.q(s).c[0] + f.q(t).c[0])
+    return plus(e, scale(plus(s, t), H(l)))
+
+
+def part_t(kind, f, n=100):
+    """for forms with real values q and the conjugation as involution"""
+    ok, equal = True, True
+    p = lambda u, v: f.phi(u, v).norm() / (f.q(u).c[0] * f.q(v).c[0])
+    m = 0
+    while m < n:
+        e, s, t = vector(kind, f), vector(kind, f), vector(kind, f)
+        e = scale(e, f.phi(unit(0, f.n), e).inv()) if f.phi(unit(0, f.n), e) else e
+        s = f.left(s, e)
+        if not (any(s) and f.q(s)):
+            continue
+        t = f.left(f.left(t, e), s)
+        if not (any(t) and f.q(t)):
+            continue
+        m += 1
+        y, z = plus(e, s), turned(f, e, s, t)
+        d = minus(z, e)
+        ok &= not f.phi(e, s) and not f.phi(e, t) and not f.phi(s, t) and not f.phi(d, minus(s, d))
+        ok &= f.satisfies1(y, z, e) and not f.phi(y, f.left(e, z)) and p(e, y) == p(e, z) * p(z, y)
+        equal &= p(e, z) == p(e, y)
+        x, u = e, y                                             # T2, with t orthogonal to x and u
+        t = f.left(f.left(vector(kind, f), x), f.left(u, x))
+        if any(t) and f.phi(x, u):
+            v = plus(u, t)
+            ok &= not f.phi(x, t) and not f.phi(u, t)
+            ok &= f.satisfies1(x, u, v) and p(x, v) == p(x, u) * p(u, v)
+    return ok, equal
+
+
+class Gram:
+    """vectors with rational coordinates in a basis with a given matrix of inner products"""
+    def __init__(s, g): s.g = g
+    def __call__(s, u, v): return sum(a * s.g[i][j] * b for i, a in enumerate(u) for j, b in enumerate(v))
+    def implied(s, u, z, v): return s(u, z) * s(z, v) == s(z, z) * s(u, v) and s(u, v) != 0
+
+    def positive(s):
+        g, n = [list(map(Fr, row)) for row in s.g], len(s.g)
+        for k in range(n):
+            if g[k][k] <= 0:
+                return False
+            for i in range(k + 1, n):
+                l = g[i][k] / g[k][k]
+                g[i] = [a - l * b for a, b in zip(g[i], g[k])]
+        return True
+
+
+def part_n1(n=200, root=True):
+    """basis e, d, c, c*, f; sigma^2 = s and mu^2 = 1 + delta are squares of rational numbers"""
+    ok, m, tries = True, 0, 0
+    while m < n and tries < 100000:
+        tries += 1
+        sigma, mu = Fr(rnd.randint(1, 12), rnd.randint(1, 8)), 1 + Fr(rnd.randint(1, 12), rnd.randint(1, 8))
+        beta, g = Fr(rnd.randint(0, 12), 12), Fr(rnd.randint(-11, 11), 12)
+        s, delta = sigma ** 2, mu ** 2 - 1
+        F = s * (1 + beta * delta) + beta * delta * (1 - beta)
+        cf = sigma * (1 + beta * delta) / (mu if root else 1)
+        G = Gram([[1, 0, 0, 0, 0], [0, delta, 0, 0, 0], [0, 0, 1, g, cf], [0, 0, g, 1, sigma], [0, 0, cf, sigma, F]])
+        if root and not G.positive():
+            continue
+        m += 1
+        x, z = (1, 0, 0, 0, 0), (1, 1, 0, 0, 0)
+        y, h, k = (1, 1, sigma * mu, 0, 0), (1, 0, 0, sigma, 0), (1, beta, 0, 0, 1)
+        p = lambda u, v: G(u, v) ** 2 / (G(u, u) * G(v, v))
+        ok &= G.implied(x, z, y) and G.implied(x, k, y) and G.implied(k, y, z)
+        ok &= G.implied(x, h, k) and G.implied(h, k, z) and G.implied(h, x, z)
+        ok &= p(z, y) == p(x, h) == 1 / (1 + s) and p(x, y) == p(x, z) * p(x, h)
+        ok &= (1 + delta) * F - s * (1 + beta * delta) ** 2 == (1 - beta) * delta * (s * (1 + beta * delta) + beta * (1 + delta)) >= 0
+        ok &= F - s == beta * delta * (s + 1 - beta) >= 0
+    return ok and m == n
+
+
+def part_n2(n=200):
+    """unit vectors u, k, v in a real plane from the parametrization of the circle; the third basis
+    vector has the length sqrt(rho-1), so that z = k + (0,0,1)"""
     ok = True
+    circle = lambda t: ((1 - t * t) / (1 + t * t), 2 * t / (1 + t * t))
     for _ in range(n):
-        x = nonzero(kind)
-        sign = rnd.choice((1, -1))
-        zeta = H(*[sign * c / x.norm() for c in (x * x).c])
-        ok &= zeta.norm() == 1
-        for N, d, tans in ((2, 1, [1]), (3, 3, [Fr(1, 3), 1])):
-            f = Form(conjugation, [ONE, H(d), ONE])
-            e, w = unit(0, 3), unit(1, 3)
-            up = [plus(e, scale(w, H(t))) for t in tans]
-            down = [plus(w, scale(e, zeta * H(t * d))) for t in tans]
-            cos2 = Fr(1, 2) if N == 2 else Fr(3, 4)
-            ok &= f.tau([e] + up + [w] + down + [e]) == zeta * H(cos2 ** N)
+        a, b = Fr(rnd.randint(1, 19), 48), Fr(rnd.randint(1, 19), 48)
+        u, k = circle(a), (Fr(1), Fr(0))
+        u, v = (u[0], -u[1], 0), circle(b) + (0,)
+        k = k + (0,)
+        uv = u[0] * v[0] + u[1] * v[1]
+        if uv <= 0:
+            continue
+        rho = u[0] * v[0] / uv
+        G = Gram([[1, 0, 0], [0, 1, 0], [0, 0, rho - 1]])
+        z = (1, 0, 1)
+        ok &= rho > 1 and G.implied(u, z, v) and G.implied(u, k, z) and G.implied(z, k, v)
+        ok &= G(k, z) ** 2 / G(z, z) == 1 / rho
     return ok
 
 
+# ------------------------------------------------------------------ D
 def part_d(kind, f, n=100):
     e = unit(0, f.n)
     d1 = d2 = d3 = True
@@ -323,17 +410,7 @@ def ray(v):
     return tuple(c * i for c in v)
 
 
-A4 = unit(0, 4)
-
-
 def born4(u, v): return F4.phi(u, v).norm() / (F4.q(u).c[0] * F4.q(v).c[0])
-
-
-def product4(seq):
-    r = Fr(1)
-    for u, v in zip(seq, seq[1:]):
-        r *= born4(u, v)
-    return r
 
 
 def state4(): return ray(vector("Q(i)", F4))
@@ -382,39 +459,10 @@ def part_r():
     return ok and left and exclude and prob == [1, 1, Fr(1, 5)], prob[0] == prob[2]
 
 
-def floor_log2(p):
-    """the greatest integer k with 2^k <= p"""
-    k = 0
-    while Fr(2) ** k > p:
-        k -= 1
-    while Fr(2) ** (k + 1) <= p:
-        k += 1
-    return k
-
-
-def part_f1(n=300):
-    """the ranking by the integer: weakly increasing in pi, negative for detours, and not (R1)"""
-    ok, value = True, []
-    for _ in range(n):
-        U = [A4]
-        while len(U) < 2 or not F4.phi(U[-1], A4):
-            x = state4()
-            if F4.phi(U[-1], x) and x != U[-1]:
-                U.append(x)
-        value.append(product4(U + [A4]) if U[-1] != A4 else product4(U))
-    for p, r in zip(value, value[1:]):
-        ok &= floor_log2(p) < 0 and (p < r or floor_log2(p) >= floor_log2(r))
-    w, h = Fr(4, 5), Fr(1, 2)
-    y, x = plus(A4, scale(unit(1, 4), H(Fr(1, 3)))), plus(A4, scale(unit(1, 4), H(h)))
-    U, V = product4([A4, y, A4]), product4([A4, x, A4])                         # 81/100 and 16/25
-    ok &= floor_log2(U) == floor_log2(V) and floor_log2(U * V) != floor_log2(V * V)
-    return ok and floor_log2(w) == floor_log2(h) == -1, floor_log2(w * w) == floor_log2(h * w)
-
-
 def f3(p): return 3 * p * p - 2 * p ** 3
 
 
-def part_f2():
+def part_f1():
     grid = [Fr(k, 60) for k in range(61)]
     e = [unit(i, 4) for i in range(4)]
     x, b, z, y = plus(e[0], e[1]), e[1], e[0], plus(e[0], e[2])
@@ -423,37 +471,75 @@ def part_f2():
     return shape and chain, f3(born4(x, y)) == f3(born4(x, z)) * f3(born4(z, y))
 
 
-def order_at_2_plus_i(z):
-    """exponent of the prime 2+i in a number of Q(i)"""
-    den = z.c[0].denominator * z.c[1].denominator
-
-    def val(x, y):
-        k = 0
-        while (2 * x + y) % 5 == 0 and (2 * y - x) % 5 == 0:
-            x, y, k = (2 * x + y) // 5, (2 * y - x) // 5, k + 1
-        return k
-    return val(int(z.c[0] * den), int(z.c[1] * den)) - val(den, 0)
-
-
-def chi(z): return order_at_2_plus_i(z) - order_at_2_plus_i(z.conj())
+def value4(seq):
+    """the sum of the two images of the weight of a sequence, a rational number"""
+    p = S(1)
+    for u, v in zip(seq, seq[1:]):
+        p = p * born2(u, v)
+    return 2 * p.a
 
 
 def part_f4(n=200):
-    e1, e2 = unit(0, 4), unit(1, 4)
-    U = [e1, plus(e1, scale(e2, H(1, -1))), plus(e1, e2), e1]
-    t, r = F4.tau(U), F4.tau(U[::-1])
-    ok = chi(t) != 0 and chi(r) == -chi(t) and t.norm() == r.norm() < 1
+    e1, e2 = (S(1), S(0), S(0), S(0)), (S(0), S(1), S(0), S(0))
+    to = lambda l: tuple(a + l * b for a, b in zip(e1, e2))
+    U, V, W = ([e1, to(l), e1] for l in (S(1, 1), S(1), S(1, -1)))
+    values = (value4(U), value4(V), value4(U + W[1:]), value4(V + W[1:]))
+    ok = values == (Fr(3, 4), Fr(1, 2), Fr(1, 32), Fr(3, 16))
     for _ in range(n):
-        y = state4()
-        x, z = nonzero("Q(i)"), nonzero("Q(i)")
-        ok &= chi(x * z) == chi(x) + chi(z) and chi(H(rnd.randint(1, 50))) == 0
-        if F4.phi(A4, y):
-            s = F4.tau([A4, y, A4])
-            ok &= s.c[1:] == (0, 0, 0) and s.c[0] > 0
+        x, y = vector2(4), vector2(4)
+        p, parallel = born2(x, y), dot(x, y) * dot(x, y) == dot(x, x) * dot(y, y)
+        for e in (1, -1):
+            ok &= p.sign(e) >= 0 and ((S(1) - p).sign(e) > 0 or parallel)
+            near = born2(x, tuple(a + b * S(Fr(1, 10 ** 6)) for a, b in zip(x, y))) if any(x) else S(1)
+            ok &= (near - S(Fr(999, 1000))).sign(e) > 0
+    return ok, values[2] > values[3]
+
+
+def lowest(poly):
+    """sign of a polynomial in t for t positive and smaller than every positive rational number"""
+    c = next((x for x in poly if x), 0)
+    return (c > 0) - (c < 0)
+
+
+def pmul(p, r):
+    out = [Fr(0)] * (len(p) + len(r) - 1)
+    for i, a in enumerate(p):
+        for j, b in enumerate(r):
+            out[i + j] += a * b
+    return out
+
+
+def psub(p, r):
+    k = max(len(p), len(r))
+    return [(p[i] if i < len(p) else 0) - (r[i] if i < len(r) else 0) for i in range(k)]
+
+
+def part_f5(n=100):
+    """vectors with polynomial entries; weights are quotients num/den with den positive"""
+    poly = lambda: [Fr(rnd.randint(-3, 3)) for _ in range(rnd.randint(1, 3))]
+
+    def inner(u, v):
+        out = [Fr(0)]
+        for a, b in zip(u, v):
+            out = [x + y for x, y in zip(out + [Fr(0)] * 9, pmul(a, b) + [Fr(0)] * 9)][:9]
+        return out
+    ok, m = True, 0
+    while m < n:
+        u, v = [poly() for _ in range(4)], [poly() for _ in range(4)]
+        num, den = pmul(inner(u, v), inner(u, v)), pmul(inner(u, u), inner(v, v))
+        if not any(num) or not any(den):
+            continue
+        m += 1
+        gap = psub(den, num)
+        ok &= lowest(den) > 0 and lowest(num) > 0 and (lowest(gap) > 0 or not any(gap))
+    power = [Fr(1)]
+    for k in range(1, 40):
+        power = pmul(power, pmul([1, 0, 1], [1, 0, 1]))                          # (1+t^2)^(2k)
+        ok &= lowest(psub([Fr(2)], power)) > 0                                   # its inverse exceeds 1/2
     return ok
 
 
-def part_f5(n=200):
+def part_f6(n=200):
     ok, m = True, 0
     while m < n:
         x, b, t = vector2(4), vector2(4), vector2(4)
@@ -499,39 +585,43 @@ def part_g(third=Fr(1, 4)):
 for kind, f in FORMS:
     a1, a2, a3, _ = part_a(kind, f)
     check(f"A {kind}: A1 to A3 on 150 triples", a1 and a2 and a3)
+for kind, f in FORMS[:3]:
+    check(f"T {kind}: T1 and T2, 100 cases", part_t(kind, f)[0])
 for kind, f in FORMS:
     b1, b2, b3, _ = part_b(kind, f)
     check(f"B {kind}: B1 to B3 on 100 pairs of returns", b1 and b2 and b3)
-for kind in ("Q", "Q(i)", "quaternions"):
-    check(f"C {kind}: Lemma 2.4 for N = 2 and N = 3, 60 unit scalars", part_c(kind))
 for kind, f in FORMS:
     d1, d2, d3, _ = part_d(kind, f)
     check(f"D {kind}: D1 to D3, 100 cases", d1 and d2 and d3)
-check("E  Theorem 4: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other", part_e())
+check("N1: the six moves of Lemma 4.4 and the two inequalities, 200 cases", part_n1())
+check("N2: the implied states in part (i) of Lemma 4.5, 200 cases", part_n2())
+check("E  Section 5.6: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other", part_e())
 check("A4: P_y P_z P_x = P_y P_x exactly when (1) holds, 60 implied states and 60 others", part_a4())
 example, same_probability = part_r()
-check("R  Section 7: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5", example)
-f1, tie_after = part_f1()
-check("F1 (R1): the integer is increasing in pi and negative for detours; ties that break when a return follows",
-      f1 and not tie_after)
-shape, multiplicative = part_f2()
-check("F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law",
+check("R  Sections 2.2 and 7: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5", example)
+shape, multiplicative = part_f1()
+check("F1 (R1): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law",
       shape and not multiplicative)
-check("F4 (R4): chi separates a return from its reverse, and is trivial on single returns", part_f4())
-f5, small = part_f5()
-check("F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states", f5)
-check("F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>", small)
-check("G  Remark 3.1: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a", part_g())
+f4, order_kept = part_f4()
+check("F4 (R4): the values 3/4, 1/2, 1/32 and 3/16; both images of p are below 1, and near 1 for near states",
+      f4 and not order_kept)
+check("F5 (R5): p < 1 for different states over polynomials in t; powers of (1+t^2)^-2 stay above 1/2", part_f5())
+f6, small = part_f6()
+check("F6 (R6): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states", f6)
+check("F6 (R6): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>", small)
+check("G  Remark 3.3: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a", part_g())
 
 if MUTATE:
     kind, f = FORMS[2]
-    altered("(9) with its two factors interchanged", part_a(kind, f)[3])
+    altered("(13) with its two factors interchanged", part_a(kind, f)[3])
     altered("tau of U followed by V taken as tau_U tau_V", part_b(kind, f)[3])
     altered("nu in place of its image under the involution in Step 1", part_d(kind, f)[3])
-    altered("a tie of returns of weight 16/25 and 2/5 for the integer ranking", tie_after)
-    altered("equal probabilities for e_1 and e_3 in the example of Section 7", same_probability)
+    altered("(12) with the square root of 1+delta left out", part_n1(root=False))
+    altered("a turned step of the same weight as before", part_t(*FORMS[0])[1])
+    altered("the order by the sum of the two images kept after a detour W", order_kept)
+    altered("equal probabilities for e_1 and e_3 in the example of Section 2.2", same_probability)
     altered("the chain law for 3p^2-2p^3", multiplicative)
-    altered("the weight 1/2 for the detour in Remark 3.1", part_g(Fr(1, 2)))
+    altered("the weight 1/2 for the detour in Remark 3.3", part_g(Fr(1, 2)))
     altered("sigma_1(p) alone small at y and at y'",
             all((S(Fr(1, 10 ** 6)) - v).sign(1) > 0 for v in
                 (lambda p: (p, S(1) - p))(born2((S(1), S(0)), (S(1), S(1, 1) * S(1, 1) * S(1, 1))))))
