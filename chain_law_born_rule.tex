@@ -8,10 +8,9 @@
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{lemma}{Lemma}[section]
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}[lemma]{Remark}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -37,41 +36,33 @@
 \begin{document}
 
 \begin{abstract}
-Suppose that a system in a state~$r$ is later found in a state~$a$. Any test in between for a state that $a$ excludes must have had the answer no; the state left by this answer is called implied between $r$ and~$a$. On a Hilbert space of dimension at least three, exclusion thereby determines amplitudes: two sequences of states with the same ends have the same amplitude exactly when one turns into the other by inserting or deleting implied states and cancelling common parts. The less probable of two such sequences is, in this sense, the more probable one followed by a detour. So a ranking of sequences by plausibility must follow the Born probability if detours always cost, implied states make no difference, comparisons do not depend on what comes before or after, and an advantage tells in the long run. No probabilities are assumed; the ranking gives them up to a power, which is fixed if alternatives add to one. The Hilbert space need not be assumed either. If the answer no always leaves a state, possible steps link any two states, and there are four states that exclude one another, the same rules and a bound on two alternatives give it back. The states are then a dense set of rays of a Hilbert space over $\R$, $\C$ or~$\HH$, exclusion is orthogonality, and the ranking is by Born probability.
+Suppose that a system was in a state~$r$ and is found in a state~$a$. For some states~$z$ a test in between could only have had the answer yes, because after a no the system could not have been found in~$a$. Call such states implied between $r$ and~$a$. On a Hilbert space of dimension at least three they decide which amplitudes are equal: two sequences of states with the same ends have the same amplitude exactly when one turns into the other by inserting or deleting implied states and cancelling common parts. The less probable of two such sequences is, in this sense, the more probable one followed by a detour. Now rank sequences by plausibility, without numbers. The ranking is by Born probability if and only if comparisons do not depend on what comes before or after, a test whose answer could not have been no makes no difference, detours always cost, and an advantage tells in the long run. No probabilities are assumed; the ranking gives them up to a power, which is fixed if alternatives add to one. The Hilbert space need not be assumed either. If the answer no always leaves a state, possible steps link any two states, and four states exclude one another, the same rules and a bound on two alternatives give it back. The states are then dense in the rays of a Hilbert space over $\R$, $\C$ or~$\HH$, and the ranking is by Born probability.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-The Born rule gives probabilities, and most derivations put probabilities in. On a given Hilbert space they use that the probabilities of alternatives add, as Gleason's theorem does \cite{Gl}; an analysis of five derivations finds additivity indispensable in each of them and knows no substitute \cite{Zha}. Masanes, Galley and M\"uller obtain the rule from the other postulates, among them the one on composite systems, with outcome probabilities as primitive notions \cite{MGM}; for an objection and a reply see \cite{KeM,MGMr}. Wallace starts from an order instead, a likelihood order on the events of measurements, in which an event is compared with its parts and events of equal weight tie \cite{Wa}. De~Vos, de~Cooman, Erreygers and De~Bock put the rule into the utility of a measurement, which they ask to be additive and continuous, and need no precise probabilities \cite{DCEB}. Reconstructions of quantum theory from operational principles start from real-valued probabilities \cite{Har,MM,CDP}. Those without numbers, from the logic of propositions \cite{So,Ho}, from symmetries of orthogonality \cite{Ve} or from a category of spaces and maps \cite{HK,DMH}, reach the space and leave the probabilities aside. Niestegge reads the transition probability off the algebra of projections, as the number $r$ with $pqp=rp$ \cite{Ni}; there the algebra is given. He has since proposed axioms that start, like ours in Section~2.4, from an orthogonality relation alone \cite{Ni26}; the states there are additive (Remark~\ref{rem:earlier}).
+The Born rule gives probabilities, and most derivations put probabilities in. This paper takes the position that it needs none to begin with. What it needs is that two states imply others between them, and in more than one way.
 
-This paper takes the position that the Born rule needs no probabilities to begin with. What it needs is that two states imply others between them, and in more than one way. We begin on a Hilbert space, where the question is usually asked, and end with rules from which the space follows.
+Suppose that an observer has a record that a system was in a state $r$, and that she finds it in a state $a$. She made no test in between. What can she say about the tests that she could have made? For some states $z$ the answer is certain. After a no to $z$ the system could not have been found in $a$, so a test for $z$ could only have had the answer yes. We say that $z$ is \emph{implied} between $r$ and $a$. If $z$ had been found, the same could be said of states between $r$ and $z$ and between $z$ and $a$, and so on. We call two sequences of states with the same ends \emph{equivalent} if they are related by inserting and deleting implied states and cancelling what they have in common. This takes no probabilities. It takes only the knowledge of which states exclude each other.
 
-Suppose that an observer finds a system in a state $a$ and has a record that it was in a state $r$. She made no test in between, but something can be said about the tests that she could have made. If $a$ excludes a state $b$, then a test for $b$ after which $a$ is still found can only have the answer no, since after a yes $a$ would not be found. The answer no leaves of $r$ a state $z$, and we say that $z$ is \emph{implied} between $r$ and $a$. Since $a$ excludes many states, many states are implied. If one of them had been found, the same could be said between $r$ and that state, between that state and $a$, and so on. We call two sequences of states with the same ends \emph{equivalent} if they are related by inserting and deleting implied states and cancelling what they have in common (Section~2.1).
+On a Hilbert space of dimension at least three, equivalence is equality of amplitudes (Theorem~\ref{thm:chains}). The amplitude of a sequence is the product of the inner products along it. It is usually assigned to the sequence, together with rules for calculating with it. Here it is what a sequence has in common with all sequences equivalent to it, and amplitudes multiply because one sequence can follow another. The order of the Born probabilities is there as well: of two sequences with the same ends, the less probable one is equivalent to the more probable one together with a detour, a sequence that leaves a state and comes back to it.
 
-On a Hilbert space of dimension at least three, equivalence is equality of amplitudes (Theorem~\ref{thm:chains}). The amplitude of a sequence is the product of the inner products along it. It is usually assigned to the sequence, together with rules for calculating with it. Here it is what a sequence has in common with all sequences equivalent to it, and amplitudes multiply because one sequence can follow another. That the transition probabilities of a Hilbert space are determined by orthogonality is known from Uhlhorn's theorem \cite{Uh}; Theorem~\ref{thm:chains} derives their order, and the equality of amplitudes, directly from exclusion. Of two sequences with the same ends and different Born probabilities, the less probable one is equivalent to the other one followed by a detour.
+Now let the observer rank sequences by plausibility, without numbers. The system is in the state $a$. She can test whether it is in a state $x_1$, then whether it is in $x_2$, and so on, and in the end whether it is in $a$ again, and she ranks the sequences $(a,x_1,\dots,x_n,a)$ in which every answer is yes. We ask three things of the ranking. A comparison does not depend on what comes before or after. A test whose answer could not have been no makes no difference. And a detour always costs. Then the sequence with the greater Born probability is the more plausible (Theorem~\ref{thm:space}), even if she cannot compare every two sequences. If she can, nothing else is left to choose over the real numbers and the quaternions. Over the complex numbers phases could still break ties between sequences of equal probability; a further rule, that an advantage, however slight, tells in the long run, excludes this. None of these rules compares alternatives, and additivity is not assumed. The ranking gives the probabilities up to a common power, and for exactly one power those of alternatives add to one.
 
-Now let the observer rank sequences by plausibility, without numbers. The system is in the state $a$. She can test whether it is in a state $x_1$, then whether it is in $x_2$, and so on, and in the end whether it is in $a$ again, and she ranks the sequences $(a,x_1,\dots,x_n,a)$ in which every answer is yes. All tests are for single states. We ask three things of the ranking: a comparison does not depend on what comes before or after; implied states make no difference; and a detour, that is, any sequence other than staying at $a$, always costs. Then the sequence with the greater Born probability is the more plausible (Theorem~\ref{thm:space}). This holds even if she cannot compare every two sequences. If she can, nothing else is left to choose over the real numbers and the quaternions. Over the complex numbers phases could still break ties between sequences of equal probability; a further rule, that an advantage, however slight, tells in the long run, excludes this. None of these rules compares alternatives, and additivity is not assumed. The ranking gives the probabilities up to a common power, and for exactly one power those of alternatives add to one. In dimension two nothing is implied between $r$ and $a$ but $a$ itself, and there the ranking is not determined.
+The Hilbert space is assumed only at the beginning. The rules do not mention it, so they can be asked for when only states and exclusion are given. One more rule is needed then, and it is weak: on one line of states, two alternatives cannot both be arbitrarily implausible. If any two states are joined by possible steps and four states exclude one another, the five rules give back the space (Theorem~\ref{thm:one}). The states are a dense set of rays of a Hilbert space over $\R$, $\C$ or $\HH$, exclusion is orthogonality, and the ranking is by Born probability. So in dimension at least four, what we assume at the beginning follows from the rules with which we end, except that every ray is a state; Theorem~\ref{thm:one}(c) says what that takes.
 
-On a Hilbert space of dimension at least three, the states implied between $r$ and $a$ are exactly those that a test made in between would have found with certainty, given $r$ and $a$, by the rule of Aharonov, Bergmann and Lebowitz \cite{ABL}; in the terms of \cite{AV}, the projections on them have the weak value one. Such states can exclude each other. This is the three-box argument \cite{AV}, and in the language of histories it is a pair of contrary inferences \cite{Ke}. So implied states cannot all be facts about what the system did between $r$ and $a$, and we do not take them for facts. Nor do we rank what may have been found between $r$ and $a$, given both. The rule of \cite{ABL} answers that question, and it gives another order. For an example let $r$ and $a$ be the rays of $(1,1,1)$ and $(1,1,-1)$, and $e_1,e_2,e_3$ those of the standard basis. Then $e_1$ and $e_2$ are implied between $r$ and $a$. The sequences $(r,e_1,a)$ and $(r,e_3,a)$ have the amplitudes $\frac13$ and $-\frac13$ and are equally plausible; but given $r$ and $a$, a test for $e_1$ made in between had the answer yes with probability $1$, and a test for $e_3$ with probability $\frac15$.
+Theorem~\ref{thm:two} concerns two observers, each with a ranking made in her own state, who agree on which states exclude each other. If one of the rankings has no gaps, they agree on all probabilities. What is possible then determines what is probable.
 
-The Hilbert space is assumed only at the beginning. The rules do not mention it, so they can be asked for when only states and exclusion are given. If what an exclusion leaves of a state is always a state, any two states are joined by possible steps and four states exclude one another, there still are amplitudes, now in a division ring, and equivalence is again equality of amplitudes (Section~2.4). To learn which scalars can occur one more rule is needed, and it is weak: on one line of states, two alternatives cannot both be arbitrarily implausible. This is a bound and not a law of addition, and where every ray of a Hilbert space is a state it follows from the other rules. The five rules give back the space (Theorems~\ref{thm:one} and~\ref{thm:hilbert}): the states are a dense set of rays of a Hilbert space over $\R$, $\C$ or $\HH$, exclusion is orthogonality, and the ranking is by Born probability. So in dimension at least four what we assume at the beginning follows from the rules with which we end, except that every ray is a state; Theorem~\ref{thm:hilbert}(b) says what that takes.
+Implied states are not facts about what the system did between $r$ and $a$; they can exclude each other (Section~\ref{s:earlier}). The theorems concern the pure states of one system and tests for single states, and say nothing about dynamics. Sections~\ref{s:amplitudes} to~\ref{s:two} state and prove one theorem each. Section~\ref{s:needed} shows that each rule is needed, and Section~\ref{s:earlier} relates the results to earlier work.
 
-Theorem~\ref{thm:two} concerns two observers, each with a ranking made in her own state. They share the relation of exclusion: they agree on which probabilities vanish. If one of the rankings has no gaps, they agree on all of them. What is possible then determines what is probable.
-
-Two remarks on what is assumed. The space is not, but something takes its place: what an exclusion leaves of a state is always a state, and this state makes no difference. For pure states that is L\"uders' rule \cite{Lu} without the numbers; Section~2.6 says which part of it gives the space. And a ranking at one state carries as much as a table for all pairs of states: since sequences that return to $a$ can pass through any state, the returns show which steps are possible, and their ranking says something about every step. What is special about $a$ is that the comparisons are made there. The rule on the long run turns the ranking into numbers. With it the main step of the proof is \cite[Theorem~5(b)]{He1}, and Theorem~\ref{thm:one} follows from the results of \cite{He1,He3} on transition probabilities for all pairs of states. Without it there need be no numbers: a ranking that breaks ties by phases cannot be represented by real numbers at all (Section~2.3), and those results do not apply. The proof given here covers both cases.
-
-Cox derived the rules of probability from two laws for numerical plausibilities, one for conjunctions and one for negations \cite{Cox}. His method has been applied to lattices of projections, where it gives additivity, and then, with Gleason's theorem, the Born rule \cite{HSP}. It has also been applied to amplitudes: if sequences are given complex numbers, or pairs of real numbers, consistency fixes the rules by which they combine, in succession and as alternatives \cite{Cat,GKS}; if only a real algebra of amplitudes is assumed, it is an associative composition algebra \cite{KHG}. Our rule on exclusion corresponds to the law for conjunctions. On a Hilbert space Cox's law for negations is not needed, nor is any law for alternatives, and that only the amplitude matters is a conclusion. Without a space a bound does the work of the law for negations.
-
-The theorems concern the pure states of one system and say nothing about dynamics. What a second system adds in dimension two is shown in Remark~\ref{rem:second}.
-
-\section{Results}
+\section{Implied states and amplitudes}\label{s:amplitudes}
 
 \subsection{States, implied states and equivalent sequences}
 Let $X$ be a set, whose elements we call \emph{states}, with a symmetric and irreflexive relation $\perp$; we read $x\perp y$ as ``$x$ and $y$ exclude each other''. A pair $(x,y)$ is a \emph{possible step} if $x\not\perp y$. A \emph{sequence} from $x$ to $y$ is a finite list $(x_0,\dots,x_n)$ with $x_0=x$ and $x_n=y$ whose consecutive pairs are possible steps; repeated consecutive states are deleted. If $P$ ends where $S$ begins, $PS$ is $P$ followed by $S$, and $P(x,y)S$ inserts the step from $x$ to $y$. We assume that any two states are joined by a sequence; so there is no superselection.
 
-For states $x\ne b$ we say that $z$ is \emph{what the exclusion of $b$ leaves of $x$} if $z\perp b$, $(x,z)$ is a possible step, and every $y\perp b$ excludes $z$ exactly when it excludes $x$. Let $(x,y)$ be a possible step. A state $z$ is \emph{implied between $x$ and $y$} if it is what the exclusion of some state $b\perp y$ leaves of $x$.
+For states $x\ne z$ we say that $w$ is \emph{what the exclusion of $z$ leaves of $x$} if $w\perp z$, $(x,w)$ is a possible step, and every $y\perp z$ excludes $w$ exactly when it excludes $x$. This is the state after the answer no to a test for $z$. Now let $(x,y)$ and $(x,z)$ be possible steps. We say that $z$ is \emph{implied between $x$ and $y$} if $z=x$, or if the exclusion of $z$ leaves of $x$ a state that excludes $y$. So after a no to $z$, $y$ could not be found. Then $(z,y)$ is a possible step as well.
 
 \emph{Equivalence} is the smallest equivalence relation $\eqv$ between sequences with the same ends such that
 \begin{itemize}
@@ -82,16 +73,16 @@ So implied states can be inserted and deleted, and what two sequences have in co
 
 Fix a state $a$. A \emph{return} is a sequence from $a$ to $a$. The return that stays is $I=(a)$, and every other return is a \emph{detour}. For a state $y$ that does not exclude $a$ we put $R_y=(a,y,a)$.
 
-\subsection{Amplitudes}
-Let $K$ be $\R$, $\C$ or $\HH$, and let $H$ be an inner-product space over $K$: a right vector space, of finite or infinite dimension, with a positive definite Hermitian form $\Phi$, linear in the second argument. Its states are the rays $\lin v=vK$, $v\ne0$, and $\lin u\perp\lin v$ means $\Phi(u,v)=0$. What the exclusion of $\lin w$ leaves of $\lin v$ is the ray of the projection of $v$ on $w^\perp$. If the dimension is at least three, $u,v,z$ are unit vectors and $\Phi(u,v)\ne0$, then $\lin z$ is implied between $\lin v$ and $\lin u$ if and only if
+\subsection{Amplitudes}\label{ss:amplitudes}
+Let $K$ be $\R$, $\C$ or $\HH$, and let $H$ be an inner-product space over $K$: a right vector space, of finite or infinite dimension, with a positive definite Hermitian form $\Phi$, linear in the second argument. Its states are the rays $\lin v=vK$, $v\ne0$, and $\lin u\perp\lin v$ means $\Phi(u,v)=0$; two orthogonal rays $\lin u$ and $\lin v$ are joined through $\lin{u+v}$. What the exclusion of $\lin z$ leaves of $\lin v$ is the ray of the projection of $v$ on $z^\perp$. Let $u,v,z$ be unit vectors with $\Phi(u,v)\ne0$. Then $\lin z$ is implied between $\lin v$ and $\lin u$ if and only if $u$ is orthogonal to $v-z\,\Phi(z,v)$, that is,
 \begin{equation}\label{eq:implied}
-\Phi(u,z)\,\Phi(z,v)=\Phi(u,v)
+\Phi(u,z)\,\Phi(z,v)=\Phi(u,v).
 \end{equation}
-(Section~3.4); so the order of $\lin v$ and $\lin u$ does not matter. The \emph{Born weight} of a step is
+So the order of $\lin v$ and $\lin u$ does not matter. The \emph{Born weight} of a step is
 \[p(\lin u,\lin v)=\frac{|\Phi(u,v)|^2}{\Phi(u,u)\,\Phi(v,v)},\]
 and $\pi(U)$ is the product of the Born weights of the steps of $U$. Choose a unit vector in every state in which a sequence begins or ends. The \emph{amplitude} of $U=(\lin{u_0},\dots,\lin{u_n})$, with unit vectors $u_i$, of which $u_0$ and $u_n$ are the chosen ones, is
 \[\tau_U=\Phi(u_n,u_{n-1})\cdots\Phi(u_2,u_1)\,\Phi(u_1,u_0)\in K^\times.\]
-It does not depend on the choice of $u_1,\dots,u_{n-1}$, and $\pi(U)=|\tau_U|^2$. For returns it is Bargmann's invariant \cite{Ba}.
+It does not depend on the choice of $u_1,\dots,u_{n-1}$, and $\pi(U)=|\tau_U|^2$. For returns it is Bargmann's invariant \cite{Ba}. By \eqref{eq:implied}, a state is implied exactly if to pass through it does not change the amplitude.
 
 \begin{theorem}\label{thm:chains}
 Let $X$ be the set of rays of an inner-product space over $K$ of dimension at least three, with orthogonality as exclusion.
@@ -101,93 +92,20 @@ Let $X$ be the set of rays of an inner-product space over $K$ of dimension at le
 \end{itemize}
 \end{theorem}
 
-So up to equivalence the returns are the number $1$ and the numbers $\lambda\in K$ with $0<|\lambda|<1$, and to let one return follow another is to multiply. As far as multiplication goes, the scalars of modulus less than one are classes of sequences, and their order by modulus is the order by detours.
+So up to equivalence the returns are the number $1$ and the numbers $\lambda\in K$ with $0<|\lambda|<1$, and to let one return follow another is to multiply. As far as multiplication goes, the scalars of modulus less than one are classes of sequences, and their order by modulus is the order by detours. Part (b) also holds for sequences between any two states, with the detour at either end.
 
-In terms of the projections $P_x$ on the rays $x$, \eqref{eq:implied} says that $P_yP_zP_x=P_yP_x$ for $x=\lin v$, $y=\lin u$. Two nonzero products of such projections are equal exactly when the sequences have the same ends and the same amplitude. So by (a) these relations, with $P_x^2=P_x$ and cancellation, give all equations between nonzero products of projections of rank one. A theorem of the same kind is known for idempotent matrices: in the semigroup that the idempotent $n\times n$ matrices over a division ring $D$ generate freely, with their basic products as the only relations, the maximal subgroup at an idempotent of rank one is $D^\times$ for $n\ge3$ \cite{BMM,DG}. For projections, free objects have been studied in semigroups in which $pqp$ is again a projection \cite{EGMR}. Here $P_xP_yP_x$ is $p(x,y)\,P_x$, and a detour costs the factor. In Schwinger's algebra of measurement symbols the composition of two symbols brings in a number \cite{Sch}; by Theorem~\ref{thm:chains} these numbers need not be put in.
+In terms of the projections $P_x$ on the rays $x$, \eqref{eq:implied} says that $P_yP_zP_x=P_yP_x$ for $x=\lin v$, $y=\lin u$ and the state $z$ in between. By (a) these relations, with $P_x^2=P_x$ and cancellation, give all equations between nonzero products of projections of rank one.
 
-Part (b) also holds for sequences between any two states, with the detour at either end.
+\subsection{Common continuations}\label{ss:cont}
+We now prove Theorem~\ref{thm:chains}. Lemmas~\ref{lem:ore} to~\ref{lem:amplitudes} are proved over every division ring, because Section~\ref{s:space} needs them there. In Sections~\ref{ss:cont} to~\ref{ss:class}, $D$ is a division ring with an involution $\lambda\mapsto\lambda^*$, $H$ is a right vector space over $D$ of dimension at least three with an anisotropic Hermitian form $\Phi$, linear in the second argument, and $X$ is the set of rays $\lin v=vD$ with orthogonality as exclusion. Write $q(v)=\Phi(v,v)$. Since $\Phi$ is anisotropic, every vector $v$ has a projection $v_F$ on every finite-dimensional subspace $F$; its projection on $uD$ is $v_u=u\,q(u)^{-1}\Phi(u,v)$.
 
-\subsection{Rankings}
-Now an observer at $a$ compares the returns to $a$. The only datum is a total preorder $\pl$ on the set of returns, the \emph{ranking} at $a$: $U\pl V$ reads ``$U$ is at least as plausible as $V$'', $U\sim V$ is a tie, and $U\spl V$ means $U\pl V$ and not $V\pl U$.
-\begin{itemize}
-\item[(R1)] \emph{Continuation.} $U\pl V$, $UW\pl VW$ and $WU\pl WV$ are equivalent, for all returns $U,V,W$.
-\item[(R2)] \emph{Exclusion.} For all states $x\ne b$ there is a state $z$ that the exclusion of $b$ leaves of $x$; and if $y\perp b$ and $(x,y)$ is possible, then $P(x,y)S\sim P(x,z,y)S$ for all $P$ from $a$ to $x$ and all $S$ from $y$ to $a$.
-\item[(R3)] \emph{Detours.} $I\spl L$ for every detour $L$.
-\item[(R4)] \emph{Repetition.} If $U\spl V$, then $U^{n+1}\pl V^n$ for some $n\ge1$.
-\end{itemize}
-
-Rule (R1) says that how two returns compare does not depend on what comes before or after them. Rule (R2) says that implied states make no difference; in numbers this is the chain law $p(x,y)=p(x,z)\,p(z,y)$ for $y\perp b$. In a sequence the state $z$ is found, while it was introduced as what the answer no to $b$ leaves of $x$. The rule treats the two alike: a test for $b$ costs nothing if the state found next excludes $b$. This is assumed, and does not follow from exclusion. Rule (R4) says that an advantage outweighs one repetition more when both returns are repeated often enough; it is an Archimedean axiom, as in the theory of measurement \cite{KLST}. If the observer has a record of a state $r$, her ranking also compares the sequences that lead from $r$ to $a$: she puts the same sequence from $a$ to $r$ before each of them, and by Theorem~\ref{thm:space}(a) it does not matter which.
-
-The \emph{Born ranking} is $U\pl V\iff\pi(U)\ge\pi(V)$.
-
-\begin{theorem}\label{thm:space}
-Let $X$ be as in Theorem~\ref{thm:chains}, and consider a ranking at $a$.
-\begin{itemize}
-\item[(a)] It satisfies {\rm(R1)} and {\rm(R2)} if and only if there are a totally ordered abelian group $\Gamma$ and a homomorphism $c\colon K^\times\to\Gamma$ such that $U\pl V\iff c(\tau_U)\ge c(\tau_V)$.
-\item[(b)] If it satisfies {\rm(R1)--(R3)}, then $\pi(U)>\pi(V)$ implies $U\spl V$. For $K=\R$ and $K=\HH$ it is the Born ranking.
-\item[(c)] It satisfies {\rm(R1)--(R4)} if and only if it is the Born ranking.
-\end{itemize}
-\end{theorem}
-
-That $\pi(U)>\pi(V)$ implies $U\spl V$ does not need a total preorder: it holds for every preorder with (R1)--(R3). So an observer who cannot compare all returns still has to rank those of different Born weight by it.
-
-Over $\C$ the rankings that satisfy (R1)--(R3) are those by $\pi$, with ties broken by a homomorphism, possibly trivial, from the group of phases to a totally ordered abelian group. If it is not trivial, no function $f$ from returns to $\R$ has $U\pl V\iff f(U)\ge f(V)$, because uncountably many values of $\pi$ are then split into two classes or more. Rule (R4) makes it trivial, and so does the demand that every return tie with its reverse. In dimension two no state other than $y$ is implied between $x$ and $y$; then (R2) says nothing, and there are other rankings (but see Remark~\ref{rem:second}).
-
-\subsection{Without a space}
-Now let only $X$ and $\perp$ be given. For $S\subseteq X$ let $S^\perp$ be the set of states that exclude every member of $S$. For $x\ne y$ we call $\{x,y\}^{\perp\perp}$ the \emph{line} through $x$ and $y$.
-
-Amplitudes are there before anything is ranked. If what the exclusion of a state leaves of another is always a state, as (R2) demands, and $X$ contains four states that exclude one another, then $X$ is the set of rays of an anisotropic Hermitian space over a division ring $D$ (Lemma~\ref{lem:geometry}). Two sequences with the same ends are again equivalent if and only if they have the same amplitude, now an element of $D$, and the classes of returns generate the group $D^\times$ (Section~3.4). So exclusion alone gives the scalars, as far as multiplication goes. What the ranking decides is which scalars can occur. For this one more rule is needed.
-
-\begin{itemize}
-\item[(R5)] \emph{Alternatives.} There are a line $l$ through $a$ and a return $T$ such that $R_y\pl T$ or $R_{y'}\pl T$ for every state $y\ne a$ of $l$ that does not exclude $a$. Here $y'$ is the state of $l$ that excludes $y$; by (R2) there is exactly one (Lemma~\ref{lem:geometry}).
-\end{itemize}
-
-The states $y$ and $y'$ are the two alternatives of a test on the line $l$. They exhaust the possibilities, so they cannot both be arbitrarily implausible; that is the whole of the rule.
-
-Let $C\subseteq K$ be a dense division ring closed under conjugation, and let $H$ be a right vector space over $C$ of dimension at least three with a positive definite Hermitian form $\Phi$. We call the set of its rays, with orthogonality, a \emph{Born geometry} over $C$. The Born weight and the Born ranking are defined as above.
-
-\begin{theorem}\label{thm:one}
-Let $X$ contain four states that exclude one another. A ranking at $a$ satisfies {\rm(R1)--(R5)} if and only if $X$ is a Born geometry and the ranking is its Born ranking at $a$.
-\end{theorem}
-
-\begin{corollary}\label{cor:derived}
-In that case every return ties with its reverse, and the ranking at $a$ determines a function $p\colon X\times X\to[0,1]$ with $p(x,y)=p(y,x)$ and $\sum_ip(x,e_i)=1$ whenever $e_1,\dots,e_n$ exclude one another and $x\in\{e_1,\dots,e_n\}^{\perp\perp}$, the Born weight.
-\end{corollary}
-
-For transition probabilities that are given as numbers for all pairs of states, \cite[Theorem~3]{He3} is a theorem of the same kind; there three such states are enough.
-
-\subsection{Two observers}
-We say that the ranking at $a$ \emph{has no gaps} if there is a line $l$ through $a$ such that every nonempty set of returns $R_y$, with $y\in l$ and $y\not\perp a$, that is bounded below among these returns has a greatest lower bound among them.
-
-\begin{theorem}\label{thm:two}
-Let $X$ contain four states that exclude one another, and let the ranking at $a$ satisfy {\rm(R1)--(R5)} and have no gaps. Then $X$ is the set of rays of an inner-product space over $\R$, $\C$ or $\HH$, and at every state $b$ the Born ranking, for the same Born weight, is the only ranking that satisfies {\rm(R1)--(R4)}. If the rankings at $a$ and at $b$ satisfy {\rm(R1)--(R5)} but have gaps, their Born weights can differ.
-\end{theorem}
-
-\subsection{The space as a conclusion}
-Theorems~\ref{thm:chains} and~\ref{thm:space} begin with a space. The rules do not mention it, and they give it back. We say that the exclusion of a set $S$ of states \emph{leaves a state} if for every state $x\notin S^{\perp\perp}$ there is a state $z\in S^\perp$ such that $(x,z)$ is possible and every $y\in S^\perp$ excludes $z$ exactly when it excludes $x$.
-
-\begin{theorem}\label{thm:hilbert}
-Let $X$ contain four states that exclude one another, and let a ranking at $a$ satisfy {\rm(R1)--(R5)}.
-\begin{itemize}
-\item[(a)] There is a Hilbert space $\mathcal H$ over $\R$, $\C$ or $\HH$ such that $X$ is a dense set of rays of $\mathcal H$, exclusion is orthogonality, and the ranking is by Born probability. It is unique up to an isometry, linear or conjugate-linear, that takes every state to itself.
-\item[(b)] Every ray of $\mathcal H$ is a state if and only if the ranking has no gaps and the exclusion of every set of states leaves a state.
-\end{itemize}
-\end{theorem}
-
-So a Hilbert space with its Born ranking can be assumed at the beginning or obtained at the end. This is not circular: the way back shares some lemmas with Theorems~\ref{thm:chains} and~\ref{thm:space}, but these hold over every division ring, and the theorems themselves are not used.
-
-What takes the place of the space is rule (R2). In numbers it is the chain law: for $x\ne b$ there is a state $z\perp b$ with $p(x,z)\ne0$ such that $p(x,y)=p(x,z)\,p(z,y)$ for all $y\perp b$. That what is left of a state is again a state is the strong part of it; in quantum logic this is a form of the covering property \cite[\S4]{Ho}. If four states exclude one another, the zeros of the law, which concern exclusion alone, give a space over some division ring (Lemma~\ref{lem:geometry}). Its values decide, with the other rules, that this space is part of a Hilbert space, and how. When every ray of a Hilbert space is a state, rule (R5) is a consequence of the others; on the way back it has to be required (Section~4).
-
-In finite dimension the condition on sets in (b) holds by itself. In infinite dimension it excludes gaps, by a theorem of Gross and Keller \cite{GKe}, \cite[Remark~3.6]{He1}. So in finite dimension it is enough that there are no gaps, and in infinite dimension that the exclusion of every set leaves a state. For three mutually exclusive states see Remark~\ref{rem:three}. The uniqueness in (a) also determines the symmetries: a bijection of $X$ that preserves exclusion and takes the ranking at $a$ to the Born ranking at its image is induced by an isometry of $\mathcal H$, linear or conjugate-linear.
-
-\section{Proofs}
-
-\subsection{Common continuations}
-In Sections 3.1 to 3.3, $D$ is a division ring with an involution $\lambda\mapsto\lambda^*$, $H$ is a right vector space over $D$ of dimension at least three with an anisotropic Hermitian form $\Phi$, linear in the second argument, and $X$ is the set of rays $\lin v=vD$ with orthogonality as exclusion. Write $q(v)=\Phi(v,v)$. Since $\Phi$ is anisotropic, every vector $v$ has a projection $v_F$ on every finite-dimensional subspace $F$; its projection on $uD$ is $v_u=u\,q(u)^{-1}\Phi(u,v)$.
-
-Let $z$ be what the exclusion of $b=\lin w$ leaves of $x=\lin v$. For $y\perp b$ we have $y\perp x$ exactly when $y\perp z$. So $\{b,x\}^\perp=\{b,z\}^\perp$, and $z$ lies on the line through $b$ and $x$: it is the ray of the projection of $v$ on $w^\perp$. With $w=v-v_F$, (E1) gives
+What the exclusion of $\lin u$ leaves of $\lin v$ is the ray of $v-v_u$. It has the required properties; and if $w$ has them, then $\{\lin u,\lin v\}^\perp=\{\lin u,w\}^\perp$, so $w$ lies on the line through $\lin u$ and $\lin v$. Hence $\lin u$ is implied between $\lin v$ and $\lin s$ if and only if $s$ is orthogonal to $v-v_u$, and (E1) says that
+\begin{equation}\label{eq:short}
+(\lin v,\lin u,\lin s)\eqv(\lin v,\lin s)\qquad(\Phi(s,v)\ne0,\ s\perp v-v_u).
+\end{equation}
+In particular, since $v-v_F$ is orthogonal to $F$,
 \begin{equation}\label{eq:tie}
-(\lin v,\lin u)\eqv(\lin v,\lin{v_F},\lin u)\qquad(u\in F,\ \Phi(u,v)\ne0).
+(\lin v,\lin{v_F},\lin s)\eqv(\lin v,\lin s)\qquad(s\in F,\ \Phi(s,v)\ne0).
 \end{equation}
 
 \begin{lemma}\label{lem:ore}
@@ -195,11 +113,7 @@ For any two sequences $A$ and $B$ from a state $x$ there are sequences $A'$ and 
 \end{lemma}
 
 \begin{proof}
-In this proof $\eqv$ stands for insertions and deletions alone; nothing is cancelled. Let $x=\lin v$, and let $\lin u$ and $\lin s$ be states that do not exclude $x$. If $s\perp v-v_u$, then $v_u$ is the projection of $v$ on the span of $u$ and $s$, and \eqref{eq:tie} gives
-\begin{equation}\label{eq:short}
-(\lin v,\lin u,\lin s)\eqv(\lin v,\lin s)\qquad(s\perp v-v_u).
-\end{equation}
-Recall that for $v\notin F$ there is a vector orthogonal to $F$ and not to $v$, namely $v-v_F$.
+In this proof $\eqv$ stands for insertions and deletions alone; nothing is cancelled. Let $x=\lin v$, and recall that for $v\notin F$ there is a vector orthogonal to $F$ and not to $v$, namely $v-v_F$.
 
 (i) \emph{For every sequence $A$ from $x$ there is $A'$ with $AA'\eqv(x,t)$ for a state $t$.} If $A=(x,x_1)A_1$ and $A_1A_1'\eqv(x_1,t)$, then $AA_1'\eqv(x,x_1,t)$; so by induction on the length it is enough to consider $A=(x,\lin u,\lin w)$ with $\lin u\ne x$. Let $v,u,w$ be linearly independent. If $v$ were in the span $F$ of $v-v_u$ and $u-u_w$, so would be $v_u$, $u$, $u_w$ and $w$, which is impossible. So there is $s$ orthogonal to $F$ and not to $v$. Then $\Phi(s,v_u)=\Phi(s,v)\ne0$, so $s$ is not orthogonal to $u$, and by \eqref{eq:short} $(\lin v,\lin u,\lin w,\lin s)\eqv(\lin v,\lin u,\lin s)\eqv(\lin v,\lin s)$. If $v,u,w$ are dependent, take $r\ne0$ orthogonal to them and put $w'=u_w+r$. As $w'\perp u-u_w$ and $\Phi(w',u)=q(u_w)\ne0$, \eqref{eq:short} gives $(\lin u,\lin w,\lin{w'})\eqv(\lin u,\lin{w'})$, and $v,u,w'$ are independent.
 
@@ -208,13 +122,13 @@ Recall that for $v\notin F$ there is a vector orthogonal to $F$ and not to $v$, 
 The lemma follows from (i) for $A$ and for $B$ and (ii) for the two steps so obtained.
 \end{proof}
 
-\subsection{Step weights}
+\subsection{Step weights}\label{ss:weights}
 Let $\sim$ be an equivalence relation between returns such that
 \begin{itemize}
 \item[(i)] if $z$ is implied between $x$ and $y$, then $P(x,y)S\sim P(x,z,y)S$ for all $P$ from $a$ to $x$ and all $S$ from $y$ to $a$;
 \item[(ii)] $U\sim V$, $UW\sim VW$ and $WU\sim WV$ are equivalent, for all returns $U,V,W$.
 \end{itemize}
-Equivalence of returns has these properties, and so have the ties of a ranking that satisfies (R1) and (R2). Let $[U]$ be the class of $U$.
+Equivalence of returns has these properties. In Sections~\ref{s:rankings} and~\ref{s:space} the relation will be the ties of a ranking. Let $[U]$ be the class of $U$.
 
 \begin{lemma}\label{lem:values}
 There are a group $\Gamma$ that contains the classes, with $[U][V]=[VU]$, and an element $\om(y,x)\in\Gamma$ for every possible step from $x$ to $y$, with $\om(x,x)=1$, such that
@@ -231,10 +145,10 @@ By (ii) the classes form a cancellative monoid under $[U][V]=[VU]$. By Lemma~\re
 For every state $x$ choose a sequence $G_x$ from $x$ to $a$, with $G_a=I$. For a possible step from $x$ to $y$ and a sequence $P$ from $a$ to $x$ put $\om(y,x)=[P(x,y)G_y]\,[PG_x]^{-1}$. This does not depend on $P$: by Lemma~\ref{lem:ore} there are returns $A$ and $B$ such that $(x,y)G_yA$ and $G_xB$ are related by inserting and deleting implied states, so that $[A][P(x,y)G_y]=[B][PG_x]$ for every $P$. Along $U=(x_0,\dots,x_n)$, with $P_i=(x_0,\dots,x_i)$, the product of the quotients $[P_iG_{x_i}]\,[P_{i-1}G_{x_{i-1}}]^{-1}$ is the class of $U$. If $\Phi(u,v)\ne0$, \eqref{eq:tie} and (i) say that $[P(x,y)G_y]=[P(x,z,y)G_y]$ for $x=\lin v$, $y=\lin u$ and $z=\lin{v_F}$, and \eqref{eq:proj} follows. If $\Phi(u,v)=0$, both sides vanish.
 \end{proof}
 
-\subsection{The amplitude of a class}
+\subsection{The amplitude of a class}\label{ss:class}
 Let $a=\lin e$. Replacing $\Phi$ by $q(e)^{-1}\Phi$ and $\lambda^*$ by $q(e)^{-1}\lambda^*q(e)$, we may assume that $q(e)=1$. For a return $U=(\lin{u_0},\dots,\lin{u_n})$ with $u_0=u_n=e$ put
 \[\tau_U=q(u_n)^{-1}\Phi(u_n,u_{n-1})\cdots q(u_2)^{-1}\Phi(u_2,u_1)\,q(u_1)^{-1}\Phi(u_1,u_0)\in D^\times,\]
-which does not depend on the choice of $u_1,\dots,u_{n-1}$. For $D=K$ and unit vectors this is the amplitude of Section~2.2.
+which does not depend on the choice of $u_1,\dots,u_{n-1}$. For $D=K$ and unit vectors this is the amplitude of Section~\ref{ss:amplitudes}.
 
 \begin{lemma}\label{lem:amplitudes}
 There is a homomorphism $c\colon D^\times\to\Gamma$ with $[U]=c(\tau_U)$ for every return $U$.
@@ -268,16 +182,14 @@ If both are orthogonal to $e$, $o(u,w)=o(u,e)\,o(e,w)$. If $w\perp e$ and $u_e=e
 Along a return the factors $N$ cancel, and $[U]=c(\tau_U)$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:chains}}
-Let $x=\lin v$ and $b=\lin w$, and let $z$ be the ray of the projection $v_0$ of $v$ on $w^\perp$. For $\lin u\perp b$, $\Phi(u,v)=\Phi(u,v_0)$ and $\Phi(v_0,v)=q(v_0)$, so
+\subsection{Proof of Theorem~\ref{thm:chains}}\label{ss:proof1}
+(a) If $\lin z$ is implied between $\lin v$ and $\lin u$, then $u$ is orthogonal to $v-v_z$, and so
 \begin{equation}\label{eq:born2}
-q(u)^{-1}\Phi(u,v)=q(u)^{-1}\Phi(u,v_0)\;q(v_0)^{-1}\Phi(v_0,v).
+q(u)^{-1}\Phi(u,v)=q(u)^{-1}\Phi(u,z)\;q(z)^{-1}\Phi(z,v).
 \end{equation}
-For unit vectors this gives \eqref{eq:implied} if $\lin z$ is implied. Conversely, let \eqref{eq:implied} hold and put $w=v-z\,\Phi(z,v)$. Then $\Phi(u,w)=0$ and $\Phi(z,w)=0$. If $w\ne0$, $\lin z$ is what the exclusion of $\lin w$ leaves of $\lin v$. If $w=0$, then $\lin z=\lin v$ is what is left of $\lin v$ by the exclusion of a state orthogonal to $u$ and $v$.
+Hence the insertion of an implied state does not change the amplitude. Amplitudes are multiplied when one sequence follows another, and they lie in the group $K^\times$. So the relation of having the same ends and the same amplitude satisfies (E1) and (E2), and equivalent sequences have the same amplitude. Conversely, returns with the same amplitude are equivalent, by Lemma~\ref{lem:amplitudes} for equivalence and $D=K$. If two sequences $A$ and $B$ from $x$ to $y$ have the same amplitude, so have $PAR$ and $PBR$ for $P$ from $a$ to $x$ and $R$ from $y$ to $a$, and $A\eqv B$ by (E2).
 
-(a) By \eqref{eq:implied} the insertion of an implied state does not change the amplitude. Amplitudes are multiplied when one sequence follows another, and they lie in the group $K^\times$. So the relation of having the same ends and the same amplitude satisfies (E1) and (E2), and equivalent sequences have the same amplitude. Conversely, returns with the same amplitude are equivalent, by Lemma~\ref{lem:amplitudes} for equivalence and $D=K$. If two sequences $A$ and $B$ from $x$ to $y$ have the same amplitude, so have $PAR$ and $PBR$ for $P$ from $a$ to $x$ and $R$ from $y$ to $a$, and $A\eqv B$ by (E2).
-
-Nothing in this depends on $K$: part (a) holds over every division ring $D$ as in Section~3.1. The return $(a,\lin{e+w},\lin{e+w\lambda},a)$ with $w\perp e$ and $s=q(w)$ has the amplitude $(1+\lambda^*s\lambda)^{-1}(1+\lambda^*s)\,(1+s)^{-1}$, in which the factors on the left and on the right are amplitudes of returns as well. For $w\ne0$, $1+\lambda^*s$ takes all values in $D^\times$. So the amplitudes of returns generate $D^\times$.
+Nothing in this depends on $K$: part (a) holds over every division ring $D$ as in Section~\ref{ss:cont}.
 
 \begin{lemma}\label{lem:returns}
 Every $\lambda\in K$ with $0<|\lambda|<1$ is the amplitude of a return at $a$.
@@ -291,8 +203,36 @@ is a return in which all inner products are $\cos h$, except the one of the fina
 
 (b) If $V\eqv UL$ for a detour $L$, then $\pi(V)=\pi(U)\,\pi(L)<\pi(U)$, since $p(x,y)<1$ for $x\ne y$. Conversely, if $\pi(V)<\pi(U)$, let $L$ be a return with the amplitude $\tau_V\tau_U^{-1}$, whose modulus is less than $1$ (Lemma~\ref{lem:returns}). Then $\tau_{UL}=\tau_L\,\tau_U=\tau_V$, and $V\eqv UL$ by (a).\qed
 
+\section{Rankings}\label{s:rankings}
+
+\subsection{Four rules}
+Now an observer at $a$ compares the returns to $a$. The only datum is a total preorder $\pl$ on the set of returns, the \emph{ranking} at $a$: $U\pl V$ reads ``$U$ is at least as plausible as $V$'', $U\sim V$ is a tie, and $U\spl V$ means $U\pl V$ and not $V\pl U$.
+\begin{itemize}
+\item[(R1)] \emph{Continuation.} $U\pl V$, $UW\pl VW$ and $WU\pl WV$ are equivalent, for all returns $U,V,W$.
+\item[(R2)] \emph{Implied states.} For all states $x\ne z$ there is a state that the exclusion of $z$ leaves of $x$. If $z$ is implied between $x$ and $y$, then $P(x,y)S\sim P(x,z,y)S$ for all $P$ from $a$ to $x$ and all $S$ from $y$ to $a$.
+\item[(R3)] \emph{Detours.} $I\spl L$ for every detour $L$.
+\item[(R4)] \emph{Repetition.} If $U\spl V$, then $U^{n+1}\pl V^n$ for some $n\ge1$.
+\end{itemize}
+
+Rule (R1) says that how two returns compare does not depend on what comes before or after them. Rule (R2) says that the answer no always leaves a state, and that a test whose answer could not have been no makes no difference. For pure states this is L\"uders' rule \cite{Lu} without the numbers; in numbers it is the chain law, $p(x,y)=p(x,z)\,p(z,y)$ if $z$ is implied between $x$ and $y$. Rule (R4) says that an advantage outweighs one repetition more when both returns are repeated often enough; it is an Archimedean axiom, as in the theory of measurement \cite{KLST}. If the observer has a record of a state $r$, her ranking also compares the sequences that lead from $r$ to $a$: she puts the same sequence from $a$ to $r$ before each of them, and by Theorem~\ref{thm:space}(a) it does not matter which.
+
+The \emph{Born ranking} is $U\pl V\iff\pi(U)\ge\pi(V)$.
+
+\begin{theorem}\label{thm:space}
+Let $X$ be as in Theorem~\ref{thm:chains}, and consider a ranking at $a$.
+\begin{itemize}
+\item[(a)] It satisfies {\rm(R1)} and {\rm(R2)} if and only if there are a totally ordered abelian group $\Gamma$ and a homomorphism $c\colon K^\times\to\Gamma$ such that $U\pl V\iff c(\tau_U)\ge c(\tau_V)$.
+\item[(b)] If it satisfies {\rm(R1)--(R3)}, then $\pi(U)>\pi(V)$ implies $U\spl V$. For $K=\R$ and $K=\HH$ it is the Born ranking.
+\item[(c)] It satisfies {\rm(R1)--(R4)} if and only if it is the Born ranking.
+\end{itemize}
+\end{theorem}
+
+That $\pi(U)>\pi(V)$ implies $U\spl V$ does not need a total preorder: it holds for every preorder with (R1)--(R3). So an observer who cannot compare all returns still has to rank those of different Born weight by it.
+
+Over $\C$ the rankings that satisfy (R1)--(R3) are those by $\pi$, with ties broken by a homomorphism, possibly trivial, from the group of phases to a totally ordered abelian group. If it is not trivial, the ranking cannot be represented by real numbers, because uncountably many values of $\pi$ are split into two classes or more. Rule (R4) makes it trivial, and so does the demand that every return tie with its reverse. In dimension two only $x$ and $y$ themselves are implied between $x$ and $y$; then (R2) says nothing about the ranking, and there are other rankings (but see Remark~\ref{rem:second}).
+
 \subsection{Proof of Theorem~\ref{thm:space}}
-Let a ranking satisfy (R1) and (R2). Its ties have the properties (i) and (ii) of Section~3.2. So by Lemma~\ref{lem:amplitudes}
+Let a ranking satisfy (R1) and (R2). By (R2) and (R1) its ties have the properties (i) and (ii) of Section~\ref{ss:weights}. So by Lemma~\ref{lem:amplitudes}
 \begin{equation}\label{eq:ties}
 \text{returns with the same amplitude tie.}
 \end{equation}
@@ -306,6 +246,40 @@ Conversely, let $U\pl V$ mean $c(\tau_U)\ge c(\tau_V)$. As $\tau_{UW}=\tau_W\,\t
 (c) Let (R1)--(R4) hold, let $K=\C$, and suppose that $c(\zeta)\ne1$ for some $\zeta$ with $|\zeta|=1$. We may assume that $c(\zeta)>1$. Let $U$ be a return of amplitude $\zeta/2$ and $V$ its reverse. Then $\tau_V=\conj\zeta/2$ and $c(\conj\zeta)=c(\zeta)^{-1}$, so $U\spl V$, and $U^{n+1}\pl V^n$ for some $n$ by (R4). But $\pi(V^n)=4^{-n}>\pi(U^{n+1})$, so $V^n\spl U^{n+1}$ by (b). This is a contradiction. So $c(\lambda)$ depends only on $|\lambda|$, returns of equal weight tie, and the ranking is the Born ranking.
 
 Conversely, the Born ranking satisfies (R1) and (R2) by (a), with $c(\lambda)=|\lambda|$. It satisfies (R3), since $p(x,y)<1$ for $x\ne y$, and (R4), since $\pi(U)>\pi(V)$ gives $(\pi(V)/\pi(U))^n\le\pi(U)$ for large $n$.\qed
+
+\begin{remark}[a second system]\label{rem:second}
+By itself a system of dimension two has no implied states other than the ends, and the rules do not fix its ranking. Together with a second system it has others. Let $H_1$ and $H_2$ be spaces over $\R$ or $\C$ of dimension at least two. Theorems~\ref{thm:chains} and~\ref{thm:space} apply to $H_1\otimes H_2$, so a ranking at $\lin{e\otimes f}$ that satisfies the rules is the Born ranking, also for the returns in which only one of the two systems changes. For an example let $a$, $u$ and $r$ be the rays of $(1,0)$, $(1,1)$ and $(1,3)$ in $\R^2$. The step $(r,a)$ has the Born weight $\frac1{10}$, and $(r,u,a)$ has $\frac4{10}$. In $\R^2$ the rules do not compare them. In $\R^2\otimes\R^2$ the state $u\otimes u$ is implied between $r\otimes a$ and $a\otimes a$. So the step $(r,a)$ in one system is equivalent to $(r,u,a)$ in this system together with the detour $(a,u,a)$ in the other, which has the weight $\frac14$: what the stop gains in one system is paid for in the other. For Gleason's theorem, too, a second system removes the exception of dimension two \cite{FW}.
+\end{remark}
+
+\section{The space as a conclusion}\label{s:space}
+
+\subsection{One more rule}
+Theorems~\ref{thm:chains} and~\ref{thm:space} begin with a space, but the rules do not mention it. Now let only $X$ and $\perp$ be given. For $S\subseteq X$ let $S^\perp$ be the set of states that exclude every member of $S$. For $x\ne y$ we call $\{x,y\}^{\perp\perp}$ the \emph{line} through $x$ and $y$.
+
+Amplitudes are there before anything is ranked. If an exclusion always leaves a state, as (R2) demands, and $X$ contains four states that exclude one another, then $X$ is the set of rays of an anisotropic Hermitian space over a division ring $D$ (Lemma~\ref{lem:geometry}). Two sequences with the same ends are again equivalent if and only if they have the same amplitude, now an element of $D$ (Section~\ref{ss:proof1}). The ranking decides which scalars can occur, and for this one more rule is needed.
+\begin{itemize}
+\item[(R5)] \emph{Alternatives.} There are a line $l$ through $a$ and a return $T$ such that $R_y\pl T$ or $R_{y'}\pl T$ for every state $y\ne a$ of $l$ that does not exclude $a$. Here $y'$ is the state of $l$ that excludes $y$; by (R2) there is exactly one (Lemma~\ref{lem:geometry}).
+\end{itemize}
+The states $y$ and $y'$ are the two alternatives of a test on the line $l$. They exhaust the possibilities, so they cannot both be arbitrarily implausible. That is the whole of the rule; it is a bound and not a law of addition.
+
+The ranking at $a$ \emph{has no gaps} if there is a line $l$ through $a$ such that every nonempty set of returns $R_y$, with $y\in l$ and $y\not\perp a$, that is bounded below among these returns has a greatest lower bound among them. The exclusion of a set $S$ of states \emph{leaves a state} if for every state $x\notin S^{\perp\perp}$ there is a state $w\in S^\perp$ such that $(x,w)$ is possible and every $y\in S^\perp$ excludes $w$ exactly when it excludes $x$.
+
+\begin{theorem}\label{thm:one}
+Let $X$ contain four states that exclude one another.
+\begin{itemize}
+\item[(a)] A ranking at $a$ satisfies {\rm(R1)--(R5)} if and only if there are a Hilbert space $\mathcal H$ over $K=\R$, $\C$ or $\HH$, a dense division ring $C\subseteq K$ closed under conjugation, and a dense $C$-subspace $H$ of $\mathcal H$ with inner products in $C$, such that $X$ is the set of rays of $H$, exclusion is orthogonality, and the ranking is the Born ranking.
+\item[(b)] Then $\mathcal H$ is unique up to an isometry, linear or conjugate-linear, that fixes every state.
+\item[(c)] Every ray of $\mathcal H$ is a state if and only if the ranking has no gaps and the exclusion of every set of states leaves a state.
+\end{itemize}
+\end{theorem}
+
+So the states are a dense set of rays of a Hilbert space, and in dimension at least four a Hilbert space with its Born ranking can be assumed at the beginning or obtained at the end. The proof does not use Theorems~\ref{thm:chains} and~\ref{thm:space}, but only Lemmas~\ref{lem:ore} to~\ref{lem:amplitudes}, which hold over every division ring.
+
+What takes the place of the space is above all the demand in rule (R2) that an exclusion always leaves a state; in quantum logic this is a form of the covering property \cite[\S4]{Ho}. With four states that exclude one another it gives a space over some division ring (Lemma~\ref{lem:geometry}). The other rules decide that this space is part of a Hilbert space, and how. When every ray of a Hilbert space is a state, rule (R5) is a consequence of the others; on the way back it has to be required (Section~\ref{s:needed}).
+
+The ranking at $a$ determines the Born weights between all states, because a return can pass through any of them: to insert $(x,y,x)$ into a return multiplies its value $\pi$ by $p(x,y)^2$. Only a common power is left open, and it is fixed if $p(a,y)+p(a,y')=1$ for one $y$.
+
+One of the two conditions in (c) is enough: in finite dimension that there are no gaps, and in infinite dimension that the exclusion of every set leaves a state, which excludes gaps there \cite{GKe}, \cite[Remark~3.6]{He1}. For three mutually exclusive states see Remark~\ref{rem:three}.
 
 \subsection{Geometry}
 
@@ -327,8 +301,8 @@ If a ranking satisfies {\rm(R1)}, {\rm(R3)} and {\rm(R4)}, there is a map $g$ fr
 Suppose that $UV\spl VU$. Then $U\ne I$ or $V\ne I$. By (R3) and (R1), $(VU)^n\pl U(VU)^n\pl U(VU)^nV=(UV)^{n+1}$ for every $n$, and one of the comparisons is strict. This contradicts (R4). So the classes of tied returns form a commutative cancellative monoid with a compatible total order, and this order extends to the group of its quotients \cite{Fu}. By (R3) every element of the group is a quotient of a class by one that is at most $1$, and so it is at least as great as some class. If $U\spl V$ and $T$ is a return, (R4) for $UT\spl VT$ says that the $n$-th power of the quotient of $V$ by $U$ is at most the class of $UT$, and so at most that of $T$, for some $n$. So the group is archimedean, and H\"older's theorem \cite{Fu} gives the claim.
 \end{proof}
 
-\subsection{Scalars}
-Assume (R1)--(R5), and take $D$, $H$ and $\Phi$ from Lemma~\ref{lem:geometry}, with $q(e)=1$ as in Section~3.3. The ties have the properties (i) and (ii) of Section~3.2, and returns tie exactly when the map $g$ of Lemma~\ref{lem:numbers} has the same value at them. So $g$ extends to a homomorphism from the group $\Gamma$ of Lemma~\ref{lem:values} to $(0,\infty)$. With Lemma~\ref{lem:amplitudes} we get a homomorphism $c\colon D^\times\to(0,\infty)$ with $g(U)=c(\tau_U)$ for every return $U$, and by (R3)
+\subsection{Scalars}\label{ss:scalars}
+Assume (R1)--(R5), and take $D$, $H$ and $\Phi$ from Lemma~\ref{lem:geometry}, with $q(e)=1$ as in Section~\ref{ss:class}. The ties have the properties (i) and (ii) of Section~\ref{ss:weights}, and returns tie exactly when the map $g$ of Lemma~\ref{lem:numbers} has the same value at them. So $g$ extends to a homomorphism from the group $\Gamma$ of Lemma~\ref{lem:values} to $(0,\infty)$. With Lemma~\ref{lem:amplitudes} we get a homomorphism $c\colon D^\times\to(0,\infty)$ with $g(U)=c(\tau_U)$ for every return $U$, and by (R3)
 \begin{equation}\label{eq:less}
 c(\tau_U)<1\qquad(U\ne I).
 \end{equation}
@@ -355,84 +329,85 @@ Let $\theta=1$. Then $z$ is real, since $q(w)^*=q(w)$, and $|x_1|^2+z|x_2|^2$ ha
 \[i^{-1}\Psi(x,x)=\conj{x_1}\,i^{-1}x_1+\conj{x_2}\,(i^{-1}z)\,x_2.\]
 From $q(w)^*=q(w)$, $z=i\conj zi^{-1}$, so $i^{-1}z$ is purely imaginary, like $i^{-1}$. As $m$ runs through $\HH$, $\conj m\,h\,m$ takes every purely imaginary value, for each purely imaginary $h\ne0$. So $\Psi(x,x)$ has a nontrivial zero with $x_1=1$. Hence $\theta=1$.
 
-\subsection{The remaining proofs}
+\subsection{Proof of Theorem~\ref{thm:one}}
+(a) Let the ranking satisfy (R1)--(R5). By Step~5, $C=\varphi(D)$ is closed under conjugation, and it is dense in $K$; $H$ is a right $C$-space through $\varphi$, and $\varphi\circ\Phi$, which we write $\Phi$ again, is a positive definite Hermitian form. By Step~4, $g(U)=|\varphi(\tau_U)|^\kappa=\pi(U)^{\kappa/2}$, so the ranking is the Born ranking. Every finite-dimensional subspace of $H$ has an orthogonal basis, so $\Phi$ extends to a positive definite form on $H\otimes_CK$. Let $\mathcal H$ be the completion. If $u$ and $v$ are independent in $H$, then $v-v_u$ is orthogonal to $u$ and not to $v$, so $\lin u$ and $\lin v$ are different rays of $\mathcal H$. As $C$ is dense in $K$, $H$ is dense in $\mathcal H$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:one}]
-Let the ranking satisfy (R1)--(R5). By Step~5, $C=\varphi(D)$ is closed under conjugation, and it is dense in $K$; $H$ is a right $C$-space through $\varphi$, and $\varphi\circ\Phi$ is a positive definite Hermitian form. By Step~4, $g(U)=|\varphi(\tau_U)|^\kappa=\pi(U)^{\kappa/2}$, so the ranking is the Born ranking.
+Conversely, let $X$ be the set of rays of such an $H$. The weight $p$ is multiplicative along sequences and \eqref{eq:born2} holds over $C$, so the Born ranking satisfies (R1)--(R4) as in the proof of Theorem~\ref{thm:space}. For (R5), $p(a,y)+p(a,y')=1$ and $\pi(R_y)=p(a,y)^2$; so for any line $l$ through $a$ and $T=R_u$ with $p(a,u)\le\frac12$ one of $R_y$, $R_{y'}$ is at least as plausible as $T$.
 
-Conversely, let $X$ be a Born geometry. The weight $p$ is multiplicative along sequences and \eqref{eq:born2} holds over $C$, so the Born ranking satisfies (R1)--(R4) as in the proof of Theorem~\ref{thm:space}. For (R5), $p(a,y)+p(a,y')=1$ and $\pi(R_y)=p(a,y)^2$; so for any line $l$ through $a$ and $T=R_u$ with $p(a,u)\le\frac12$ one of $R_y$, $R_{y'}$ is at least as plausible as $T$. Any two states are joined, since on the line through two orthogonal rays there is a third ray orthogonal to neither.
+(b) Let $X$ be such a set of rays of $\mathcal H'$ as well. Both Born weights give the ranking, so by Lemma~\ref{lem:numbers} one is a power of the other on $X$. As $X$ is dense in both, the identity of $X$ extends to a bijection between the rays of $\mathcal H$ and those of $\mathcal H'$ that preserves orthogonality, and with it lines. By the fundamental theorem of projective geometry it is induced by a semilinear map. Since this map preserves orthogonality, a multiple of it is an isometry, linear or conjugate-linear; over $\C$ this is Uhlhorn's theorem \cite{Uh}.
+
+(c) Let every ray of $\mathcal H$ be a state. On a line through $a$ the numbers $p(a,y)$ with $y\not\perp a$ fill the interval $(0,1]$, so there are no gaps. If $S$ is a set of states and $\lin v\notin S^{\perp\perp}$, the projection of $v$ on the closed subspace of the vectors orthogonal to $S$ is not zero, and its ray is what is left of $\lin v$.
+
+Conversely, let the ranking have no gaps, on the line $l$. The numbers $p(a,y)$ with $y\in l$, $y\not\perp a$, lie in $C\cap\R$, contain $1$ and form a dense subset $E$ of $(0,1]$, and the returns $R_y$ are ranked by them. If $r\in(0,1)\setminus E$, the set $\{s\in E:s>r\}$ is bounded below in $E$ and has no greatest lower bound in $E$, by density. So $E=(0,1]$, and
+\begin{equation}\label{eq:nogaps}
+C=K.
+\end{equation}
+Now let the exclusion of every set of states leave a state, and let $\lin m$ be what the exclusion of $S$ leaves of $\lin v$. On the space of the vectors orthogonal to $S$ the functionals $\Phi(v,\cdot)$ and $\Phi(m,\cdot)$ have the same zeros, so they are proportional, and a multiple of $m$ is the projection of $v$ on this space. An inner-product space over $K$ that has all these projections is complete \cite{AA}, \cite[\S1]{Ho}. So $H=\mathcal H$.\qed
+
+\begin{remark}[three states]\label{rem:three}
+Four mutually exclusive states put coordinates on $X$, and are used for nothing else. If there are only three, $X$ is a projective plane. If Desargues' law holds in it, it has coordinates too, and Theorems~\ref{thm:one} and~\ref{thm:two} hold with the same proofs. Otherwise there are further cases: the planes over dense subalgebras of the octonions, with the trace form of the Jordan algebra as weight, satisfy the rules. We expect no others, by the trichotomy of \cite{He3} for the chain law, in which rules (R3) and (R5) exclude two of the three cases, and the coordinates of \cite{He2}; but this is not proved here.
+\end{remark}
+
+\section{Two observers}\label{s:two}
+
+What the observer at $a$ shares with an observer at another state $b$ is the relation of exclusion. If her ranking has no gaps, this is enough.
+
+\begin{theorem}\label{thm:two}
+Let $X$ contain four states that exclude one another, and let the ranking at $a$ satisfy {\rm(R1)--(R5)} and have no gaps. Then at every state $b$ the Born ranking, for the same Born weight, is the only ranking that satisfies {\rm(R1)--(R4)}. If the rankings at $a$ and at $b$ satisfy {\rm(R1)--(R5)} but have gaps, their Born weights can differ.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:one}(a) and \eqref{eq:nogaps}, $X$ is the set of rays of an inner-product space over $K$, and Theorem~\ref{thm:space}(c) applies at $b$.
+
+For the other statement let $X$ be the set of rays of $\Q(\sqrt2)^4$ with the standard form. Each of the two embeddings of $\Q(\sqrt2)$ in $\R$ makes $X$ a set of rays as in Theorem~\ref{thm:one}(a), with the same relation of exclusion (compare \cite[Example~3.4]{He1}), and so gives a ranking at every state that satisfies (R1)--(R5). Let the observer at $a=\lin{(1,0,0,0)}$ use one of them and the observer at $b$ the other. For $x=\lin{(1,1+\sqrt2,0,0)}$ and $y=\lin{(1,1,0,0)}$ the former has $p(a,x)=1/(4+2\sqrt2)<\frac12=p(a,y)$, and the latter has $p(a,x)=1/(4-2\sqrt2)>\frac12=p(a,y)$.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:derived}]
-The Born weight is symmetric and satisfies the sum rule. By Lemma~\ref{lem:numbers} the ranking determines $g$ up to a power. Inserting $(x,y,x)$ into a return multiplies its value by $p(x,y)^\kappa$, and $\kappa$ is determined by $p(a,y)+p(a,y')=1$ for one $y$.
-\end{proof}
+\section{Each rule is needed}\label{s:needed}
 
-\begin{proof}[Proof of Theorem~\ref{thm:two}]
-By Theorem~\ref{thm:one}, $X$ is a Born geometry over $C\subseteq K$. Let $l$ be the line without gaps. The numbers $p(a,y)$ with $y\in l$, $y\not\perp a$, lie in $F=C\cap\R$, contain $1$ and form a dense subset $E$ of $(0,1]$, and the returns $R_y$ are ranked by them. If $r\in(0,1)\setminus E$, the set $\{s\in E:s>r\}$ is bounded below in $E$ and has no greatest lower bound in $E$, by density. So $E=(0,1]$, $F=\R$ and $C=K$. Now Theorem~\ref{thm:space}(c) applies at $b$.
-
-For the other statement let $X$ be the set of rays of $\Q(\sqrt2)^4$ with the standard form. Each of the two embeddings of $\Q(\sqrt2)$ in $\R$ makes $X$ a Born geometry, with the same relation of exclusion (compare \cite[Example~3.4]{He1}), and so gives a ranking at every state that satisfies (R1)--(R5). Let the observer at $a=\lin{(1,0,0,0)}$ use one of them and the observer at $b$ the other. For $x=\lin{(1,1+\sqrt2,0,0)}$ and $y=\lin{(1,1,0,0)}$ the former has $p(a,x)=1/(4+2\sqrt2)<\frac12=p(a,y)$, and the latter has $p(a,x)=1/(4-2\sqrt2)>\frac12=p(a,y)$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:hilbert}]
-(a) By Theorem~\ref{thm:one}, $X$ is the set of rays of a right vector space $H$ over a dense division ring $C\subseteq K$, with a positive definite form $\Phi$. Every finite-dimensional subspace of $H$ has an orthogonal basis, so $\Phi$ extends to a positive definite form on $H\otimes_CK$. Let $\mathcal H$ be the completion. If $u$ and $v$ are independent in $H$, then $v-v_u$ is orthogonal to $u$ and not to $v$, so $\lin u$ and $\lin v$ are different rays of $\mathcal H$. As $C$ is dense in $K$, $H$ is dense in $\mathcal H$.
-
-Let $X$ be such a set of rays of $\mathcal H'$ as well. Both Born weights give the ranking, so by Lemma~\ref{lem:numbers} one is a power of the other on $X$. As $X$ is dense in both, the identity of $X$ extends to a bijection between the rays of $\mathcal H$ and those of $\mathcal H'$ that preserves orthogonality, and with it lines. By the fundamental theorem of projective geometry it is induced by a semilinear map. Since this map preserves orthogonality, a multiple of it is an isometry, linear or conjugate-linear; over $\C$ this is Uhlhorn's theorem \cite{Uh}.
-
-(b) Let every ray of $\mathcal H$ be a state. On a line through $a$ the numbers $p(a,y)$ with $y\not\perp a$ fill the interval $(0,1]$, so there are no gaps. If $S$ is a set of states and $\lin v\notin S^{\perp\perp}$, the projection of $v$ on the closed subspace of the vectors orthogonal to $S$ is not zero, and its ray is what is left of $\lin v$.
-
-Conversely, let the ranking have no gaps. Then $C=K$, as in the proof of Theorem~\ref{thm:two}, where only Theorem~\ref{thm:one} is used for this. Let $z=\lin m$ be what the exclusion of a set $S$ leaves of $\lin v$. On the space of the vectors orthogonal to $S$ the functionals $\Phi(v,\cdot)$ and $\Phi(m,\cdot)$ have the same zeros, so they are proportional, and a multiple of $m$ is the projection of $v$ on this space. An inner-product space over $K$ that has all these projections is complete \cite{AA}, \cite[\S1]{Ho}. So $H=\mathcal H$.
-\end{proof}
-
-\section{Each rule is needed}
-
-For each rule there is a ranking that satisfies the other four and not this one; for (R1), (R2) and (R4) it is on $\C^4$. Let $\sigma_1$ and $\sigma_2$ be the two embeddings of $\Q(\sqrt2)$ in $\R$, with $\sigma_1(\sqrt2)>0$, and let $\lfloor t\rfloor$ be the greatest integer that is at most $t$.
+For each rule there is a ranking that satisfies the other four and not this one; for (R5) it is on $\Q(\sqrt2)^4$, and for the other rules on $\C^4$. Let $\sigma_1$ and $\sigma_2$ be the two embeddings of $\Q(\sqrt2)$ in $\R$, and let $\lfloor t\rfloor$ be the greatest integer that is at most $t$.
 
 \begin{center}\small
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Ranking & (R1) & (R2) & (R3) & (R4) & (R5)\\\midrule
-by $\lfloor\log_2\pi(U)\rfloor$ on $\C^4$ & $-$ & $+$ & $+$ & $+$ & $+$\\
-by products of $3p^2-2p^3$ on $\C^4$ & $+$ & $-$ & $+$ & $+$ & $+$\\
-by the $3$-adic absolute value of $\tau_U$, as below & $+$ & $+$ & $-$ & $+$ & $+$\\
-by $\pi(U)$, and then by $\chi(\tau_U)$, on $\C^4$ & $+$ & $+$ & $+$ & $-$ & $+$\\
-by products of $\sigma_1(p)\,\sigma_2(p)$ on $\Q(\sqrt2)^4$ & $+$ & $+$ & $+$ & $+$ & $-$\\
+by $\lfloor\log_2\pi(U)\rfloor$ & $-$ & $+$ & $+$ & $+$ & $+$\\
+by products of $3p^2-2p^3$ & $+$ & $-$ & $+$ & $+$ & $+$\\
+all returns tie & $+$ & $+$ & $-$ & $+$ & $+$\\
+by $\pi(U)$, and then by $\chi(\tau_U)$ & $+$ & $+$ & $+$ & $-$ & $+$\\
+by products of $\sigma_1(p)\,\sigma_2(p)$ & $+$ & $+$ & $+$ & $+$ & $-$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \emph{Rule} (R1). Here $\pi(U)\ge\pi(V)$ implies $U\pl V$, and $U\spl V$ implies $\pi(U)>\pi(V)$. So (R2), (R4) and (R5) hold as for the Born ranking, and (R3) holds since $\lfloor\log_2\pi(L)\rfloor<0$ for a detour $L$. Returns of weight $\frac45$ and $\frac12$ tie, but not when a return of weight $\frac45$ follows, since $\frac{16}{25}>\frac12>\frac25$.
 
-\emph{Rule} (R2). The function $f(p)=3p^2-2p^3$ is increasing on $[0,1]$ with $f(1-p)=1-f(p)$, and it is not multiplicative.
-
-\emph{Rule} (R3). The other rules hold if all returns tie. It would not even be enough to ask that no detour be more plausible than staying and that one cost. On $\Q^4$ with $q(v)=v_1^2+v_2^2+3v_3^2+3v_4^2$ rank the returns to $\lin{(1,0,0,0)}$ by $|\tau_U|_3$. Since $-1$ is not a square modulo $3$, $|q(v)|_3$ is the greatest of the four numbers $|v_1^2|_3$, $|v_2^2|_3$, $|3v_3^2|_3$ and $|3v_4^2|_3$. So $|\Phi(u,v)|_3^2\le|q(u)|_3\,|q(v)|_3$, and no detour is more plausible than $I$. It costs to pass through $\lin{(3,1,0,0)}$, where $|\tau|_3=\frac19$, but not to pass through $\lin{(1,1,0,0)}$. Rules (R1), (R2) and (R4) hold as for the Born ranking. On a line through $a$, $|1+s|_3=\max\{1,|s|_3\}$ for the numbers $s$ of Section~3.8, so one of $R_y$ and $R_{y'}$ ties with $I$, and (R5) holds with $T=I$. On a Hilbert space it is enough that one detour costs and none is more plausible than staying: if $c(\lambda)\le1$ for $|\lambda|<1$ and $c(\lambda_0)<1$, then $c(\lambda)^n\le c(\lambda_0)$ for $|\lambda|^n<|\lambda_0|$, and so $c(\lambda)<1$.
+\emph{Rules} (R2) \emph{and} (R3). The function $f(p)=3p^2-2p^3$ is increasing on $[0,1]$ with $f(1-p)=1-f(p)$, and it is not multiplicative. If all returns tie, only (R3) fails.
 
 \emph{Rule} (R4). Here $\chi$ is a homomorphism from $\C^\times$ to the additive group of $\R$ that vanishes on $\R^\times$ but not on all of $\C^\times$. Such a $\chi$ exists by the axiom of choice; on $\Q(i)^4$ one can take $\chi(\lambda)=v(\lambda)-v(\conj\lambda)$ with the valuation $v$ at the prime $2+i$. The ranking is of the form in Theorem~\ref{thm:space}(a), and (R3) and (R5) concern $\pi$ alone, as single returns have positive amplitudes. If $\chi(\tau_U)>0$ and $V$ is $U$ reversed, then $U\spl V$, but $\pi(U)^{n+1}<\pi(V)^n$ for all $n$.
 
-\emph{Rule} (R5). The Born weight $p$ of the standard form has its values in $\Q(\sqrt2)$. The map $r\mapsto\sigma_1(r)\,\sigma_2(r)$ is multiplicative, and $\sigma_1(p(x,y))$ and $\sigma_2(p(x,y))$ are less than $1$ for $x\ne y$; this gives (R1)--(R4) as for the Born ranking. Let $w\perp a=\lin{e_1}$ and $y=\lin{e_1+w(1+\sqrt2)^k}$. As $k\to\infty$, $\sigma_1(p(a,y))$ tends to $0$ and $\sigma_2(p(a,y))$ to $1$. So the values of $\sigma_1(p)\,\sigma_2(p)$ at $(a,y)$ and at $(a,y')$ both tend to $0$, on every line through $a$.
+\emph{Rule} (R5). The Born weight $p$ of the standard form has its values in $\Q(\sqrt2)$. The map $r\mapsto\sigma_1(r)\,\sigma_2(r)$ is multiplicative, and $\sigma_1(p(x,y))$ and $\sigma_2(p(x,y))$ are less than $1$ for $x\ne y$; this gives (R1)--(R4) as for the Born ranking. Let $\sigma_1(\sqrt2)>0$, $w\perp a=\lin{e_1}$ and $y=\lin{e_1+w(1+\sqrt2)^k}$. As $k\to\infty$, $\sigma_1(p(a,y))$ tends to $0$ and $\sigma_2(p(a,y))$ to $1$. So the values of $\sigma_1(p)\,\sigma_2(p)$ at $(a,y)$ and at $(a,y')$ both tend to $0$, on every line through $a$.
 
-\section{Remarks}
+\section{Relation to earlier work}\label{s:earlier}
 
-\begin{remark}[what rule (R5) excludes]
-On the rays of an anisotropic Hermitian space of dimension at least three over any division ring $D$, rules (R1) and (R2) hold only for rankings by $c(\tau_U)$, with $c$ a homomorphism from $D^\times$ to an ordered group, and the modulus is not the only $c$ for which (R3) and (R4) hold. In the example for (R5) a state of $\Q(\sqrt2)^4$ has two images in $\R^4$, one for each embedding, and it is ranked as the pair of these images in $\R^4\otimes\R^4$. The pairs that belong to the states $y$ and $y'$ of a line are two of four alternatives, and both of them can be implausible. Rule (R5) excludes states that are pairs of this kind.
-\end{remark}
+\emph{Derivations of the Born rule.} On a given Hilbert space most derivations use that the probabilities of alternatives add, as Gleason's theorem does \cite{Gl}; an analysis of five of them finds additivity indispensable in each and knows no substitute \cite{Zha}. Masanes, Galley and M\"uller obtain the rule from the other postulates, among them the one on composite systems, with outcome probabilities as primitive notions \cite{MGM}; for an objection and a reply see \cite{KeM,MGMr}. De~Vos, de~Cooman, Erreygers and De~Bock put the rule into the utility of a measurement, which they ask to be additive and continuous \cite{DCEB}. Reconstructions of quantum theory from operational principles start from real-valued probabilities \cite{Har,MM,CDP}. Those without numbers, from the logic of propositions \cite{So,Ho}, from symmetries of orthogonality \cite{Ve} or from a category of spaces and maps \cite{HK}, reach the space and leave the probabilities aside.
 
-\begin{remark}[three states]\label{rem:three}
-Four mutually exclusive states put coordinates on $X$, and are used for nothing else. If there are only three, $X$ is a projective plane. If Desargues' law holds in it, it has coordinates too, and Theorems~\ref{thm:one} to~\ref{thm:hilbert} hold with the same proofs. Otherwise there are further cases: the planes over dense subalgebras of the octonions, with the trace form of the Jordan algebra as weight, satisfy the rules. We expect no others, by the trichotomy of \cite{He3} for the chain law, in which rules (R3) and (R5) exclude two of the three cases, and the coordinates of \cite{He2}; but this is not proved here.
-\end{remark}
+\emph{Orders in place of probabilities.} Wallace starts from a likelihood order on the events of measurements, in which an event is compared with its parts and events of equal weight tie \cite{Wa}. Orders on the events of a given Hilbert space have been represented by states \cite{Oc,Mut,LS}; on finite ortholattices and test spaces they give a probability and no space \cite{DLM,FL}. Here sequences are ranked and not events. Cox derived the rules of probability from two laws for numerical plausibilities, one for conjunctions and one for negations \cite{Cox}. For lattices of projections his method gives additivity, and then, with Gleason's theorem, the Born rule \cite{HSP}. Our rule (R2) corresponds to the law for conjunctions. On a Hilbert space no law for negations or alternatives is needed; without a space a bound does its work.
 
-\begin{remark}[real numbers]
-In Theorem~\ref{thm:one} they enter only with rule (R4). Over the field $\R((t^\Q))$ of Hahn series, ordered with $t$ positive and infinitesimal, the Born ranking of $\R((t^\Q))(i)^4$ satisfies all the other rules.
-\end{remark}
+\emph{Amplitudes.} That the transition probabilities of a Hilbert space are determined by orthogonality is known from Uhlhorn's theorem \cite{Uh}. Theorem~\ref{thm:chains} derives their order, and the equality of amplitudes, directly from exclusion. If sequences are given complex numbers, or pairs of real numbers, consistency fixes the rules by which they combine, in succession and as alternatives \cite{Cat,GKS}; if only a real algebra of amplitudes is assumed, it is an associative composition algebra \cite{KHG}. In Schwinger's algebra of measurement symbols the composition of two symbols brings in a number \cite{Sch}; by Theorem~\ref{thm:chains} it need not be put in. A theorem of the same kind is known for idempotent matrices \cite{BMM,DG}.
 
-\begin{remark}[a second system]\label{rem:second}
-By itself a system of dimension two has no implied states other than the ends, and the rules do not fix its ranking. Together with a second system it has others. Let $H_1$ and $H_2$ be spaces over $\R$ or $\C$ of dimension at least two. Theorems~\ref{thm:chains} and~\ref{thm:space} apply to $H_1\otimes H_2$, so a ranking at $\lin{e\otimes f}$ that satisfies the rules is the Born ranking, also for the returns in which only one of the two systems changes. For an example let $a$, $u$ and $r$ be the rays of $(1,0)$, $(1,1)$ and $(1,3)$ in $\R^2$. The step $(r,a)$ has the Born weight $\frac1{10}$, and $(r,u,a)$ has $\frac4{10}$. In $\R^2$ the rules do not compare them. In $\R^2\otimes\R^2$ the state $u\otimes u$ is implied between $r\otimes a$ and $a\otimes a$. So the step $(r,a)$ in one system is equivalent to $(r,u,a)$ in this system together with the detour $(a,u,a)$ in the other, which has the weight $\frac14$: what the stop gains in one system is paid for in the other. For Gleason's theorem, too, a second system removes the exception of dimension two \cite{FW}.
-\end{remark}
+\emph{Between two states.} Given $r$ and $a$, a test for $z$ made in between had the answer yes with certainty, by the rule of Aharonov, Bergmann and Lebowitz \cite{ABL}, exactly if $z$ is implied; in the terms of \cite{AV}, the projection on $z$ then has the weak value one. In the laboratory such answers have been inferred for position and momentum beyond the uncertainty relation \cite{LDJMX}. There the inference rests on quantum theory; here the amplitudes rest on the inference. Implied states can exclude each other. This is the three-box argument \cite{AV}, and in the language of histories it is a pair of contrary inferences \cite{Ke}. So they cannot all be facts about what the system did. Nor do we rank what may have been found between $r$ and $a$, given both; that is another order. For an example let $r$, $a$ and $e_i$ be the rays of $(1,1,1)$, $(1,1,-1)$ and the standard basis. The sequences $(r,e_1,a)$ and $(r,e_3,a)$ have the amplitudes $\frac13$ and $-\frac13$ and are equally plausible; but given $r$ and $a$, a test for $e_1$ had the answer yes with probability $1$, and a test for $e_3$ with probability $\frac15$.
 
-\begin{remark}[earlier work]\label{rem:earlier}
-Orders in place of probabilities have been studied for the events of a given Hilbert space \cite{Oc,Mut,LS,Wa}, where they are represented by states, and for finite ortholattices and test spaces \cite{DLM,FL}, where a probability is obtained and no space. Here sequences are ranked and not events.
+\emph{Numbers for all pairs of states.} If transition probabilities are given as numbers for all pairs of states, \cite[Theorem~3]{He3} is a theorem like Theorem~\ref{thm:one}; three mutually exclusive states are enough there. Here an order at one state is given. Rule (R4) turns it into numbers, and then the main step of the proof is \cite[Theorem~5(b)]{He1}. Without (R4) there need be no numbers (Section~\ref{s:rankings}); the proof given here covers both cases.
 
-Niestegge \cite{Ni26} starts from a set $X$ with a symmetric and irreflexive relation $\perp$. States are the functions from $X$ to $[0,1]$ whose sum over every maximal set of mutually exclusive elements is~$1$; for each $x$ there is to be exactly one state $P_x$ with $P_x(x)=1$, and the $P_x$ are to be the pure states. Whether there are examples other than those from Jordan algebras is left open. Rule (R2) is not among these axioms. If it is added in numbers, as the chain law of Section~2.6 for $P_x(y)$, and $P_x(y)=0$ only for $x\perp y$, then \cite[Theorem~3]{He3} answers the question for planes, since the $P_x$ are additive: where any two elements are joined by possible steps and three exclude one another, every plane is a subplane of the projective plane over $\R$, $\C$, $\HH$ or the octonions, and $P_x(y)$ is the standard weight.
-\end{remark}
+Niestegge reads the transition probability off the algebra of projections, as the number $r$ with $pqp=rp$ \cite{Ni}. In \cite{Ni26} he starts, as we do in Section~\ref{s:space}, from an orthogonality relation alone. His states are additive, for every element $x$ exactly one pure state $P_x$ has $P_x(x)=1$, and it is left open whether there are examples other than those from Jordan algebras. If the chain law for $P_x(y)$ is added, and $P_x(y)=0$ only for $x\perp y$, then \cite[Theorem~3]{He3} answers the question for planes that have three mutually exclusive elements and in which possible steps join any two: they are subplanes of the projective planes over $\R$, $\C$, $\HH$ and the octonions, with the standard weight.
+
+\section{Conclusion}
+
+The Born rule is usually the point at which probability enters quantum theory. Here it comes out of an order, and the order rests on what two states imply between them. The tests that could only have had the answer yes decide which sequences of states have the same amplitude (Theorem~\ref{thm:chains}). A ranking follows the Born probability if such tests make no difference to it, detours always cost, and a comparison does not depend on what comes before or after (Theorem~\ref{thm:space}). This takes no numbers. Numbers come with the rule on the long run, up to a power; that alternatives add to one only fixes the power.
+
+The Hilbert space is not needed as a premise either. The same rules, with a bound on two alternatives, give it back (Theorem~\ref{thm:one}); and where there are no gaps, two observers who agree on what excludes what agree on all probabilities (Theorem~\ref{thm:two}). In the companion papers the chain law was a condition on numbers that were given for all pairs of states \cite{He1,He2,He3}. Here it is a rule for one observer in one state, who has no numbers, and the numbers for all pairs of states follow from it and the other rules.
+
+The following is open. (i) Rule (R2) demands that the answer no always leaves a state. This is the strong assumption, and it would be good to have something weaker in its place. (ii) Equivalence allows common parts to be cancelled. We do not know whether sequences with the same amplitude are always related by inserting and deleting implied states alone. (iii) Tests whose answers leave more than one state possible, mixtures and dynamics are not treated.
 
 \section*{Statements and Declarations}
 
@@ -442,7 +417,7 @@ Niestegge \cite{Ni26} starts from a set $X$ with a symmetric and irreflexive rel
 
 \paragraph{Data availability} Data sharing is not applicable to this article, as no datasets were generated or analysed.
 
-\paragraph{Code availability} The script \texttt{born\_rule\_check.py} checks the identities of Sections 2.2, 3.3, 3.4 and 3.8 and the examples of this paper in exact arithmetic; no proof depends on it. It accompanies the paper as an ancillary file and is in the folder \texttt{anc} of \url{https://github.com/ajhewitt/chain-law-born}.
+\paragraph{Code availability} The script \texttt{born\_rule\_check.py} checks the identities of Sections~\ref{ss:amplitudes}, \ref{ss:class}, \ref{ss:proof1} and~\ref{ss:scalars} and the examples of this paper in exact arithmetic; no proof depends on it. It accompanies the paper as an ancillary file and is in the folder \texttt{anc} of \url{https://github.com/ajhewitt/chain-law-born}.
 
 \paragraph{Use of AI tools} The author used Claude Opus 5.6 (Anthropic) throughout this work: to explore definitions, to draft and check proofs, to write and run the script, to search the literature, and to edit the text. The author checked the mathematics and takes full responsibility for the content.
 
@@ -459,8 +434,6 @@ Niestegge \cite{Ni26} starts from a set $X$ with a symmetric and irreflexive rel
 \bibitem[DCEB]{DCEB} K.~De~Vos, G.~de~Cooman, A.~Erreygers and J.~De~Bock, \emph{A decision-theoretic approach to dealing with uncertainty in quantum mechanics}, Found. Phys. \textbf{56} (2026), 35. \href{https://doi.org/10.1007/s10701-026-00936-8}{doi:10.1007/s10701-026-00936-8}.
 \bibitem[DG]{DG} I.~Dolinka and R.~D.~Gray, \emph{Maximal subgroups of free idempotent generated semigroups over the full linear monoid}, Trans. Amer. Math. Soc. \textbf{366} (2014), 419--455. \href{https://doi.org/10.1090/S0002-9947-2013-05864-3}{doi:10.1090/S0002-9947-2013-05864-3}.
 \bibitem[DLM]{DLM} V.~I.~Danilov and A.~Lambert-Mogiliansky, \emph{Expected utility theory under non-classical uncertainty}, Theory and Decision \textbf{68} (2010), 25--47. \href{https://doi.org/10.1007/s11238-009-9142-6}{doi:10.1007/s11238-009-9142-6}.
-\bibitem[DMH]{DMH} M.~Di~Meglio and C.~Heunen, \emph{Dagger categories and the complex numbers: axioms for the category of finite-dimensional Hilbert spaces and linear contractions}, Appl. Categ. Structures \textbf{33} (2025), 18. \href{https://doi.org/10.1007/s10485-025-09803-5}{doi:10.1007/s10485-025-09803-5}.
-\bibitem[EGMR]{EGMR} J.~East, R.~D.~Gray, P.~A.~Azeef~Muhammed and N.~Ru\v skuc, \emph{Projection algebras and free projection- and idempotent-generated regular $*$-semigroups}, Adv. Math. \textbf{473} (2025), 110288. \href{https://doi.org/10.1016/j.aim.2025.110288}{doi:10.1016/j.aim.2025.110288}.
 \bibitem[FL]{FL} T.~Fritz and M.~S.~Leifer, \emph{Plausibility measures on test spaces}, preprint (2015). \href{https://arxiv.org/abs/1505.01151}{arXiv:1505.01151}.
 \bibitem[Fr]{Fr} G.~Frobenius, \emph{Ueber lineare Substitutionen und bilineare Formen}, J. Reine Angew. Math. \textbf{84} (1878), 1--63. \href{https://doi.org/10.1515/crll.1878.84.1}{doi:10.1515/crll.1878.84.1}.
 \bibitem[Fu]{Fu} L.~Fuchs, \emph{Partially Ordered Algebraic Systems}, Pergamon Press, Oxford, 1963.
@@ -479,6 +452,7 @@ Niestegge \cite{Ni26} starts from a set $X$ with a symmetric and irreflexive rel
 \bibitem[KeM]{KeM} A.~Kent, \emph{The measurement postulates of quantum mechanics are not redundant}, Quantum \textbf{9} (2025), 1749. \href{https://doi.org/10.22331/q-2025-05-20-1749}{doi:10.22331/q-2025-05-20-1749}.
 \bibitem[KHG]{KHG} J.~K\"oplinger, M.~Habeck and P.~Goyal, \emph{Operational reconstruction of Feynman rules for quantum amplitudes via composition algebras}, Internat. J. Theoret. Phys. \textbf{65} (2026), 128. \href{https://doi.org/10.1007/s10773-026-06330-4}{doi:10.1007/s10773-026-06330-4}.
 \bibitem[KLST]{KLST} D.~H.~Krantz, R.~D.~Luce, P.~Suppes and A.~Tversky, \emph{Foundations of Measurement~I: Additive and Polynomial Representations}, Academic Press, New York, 1971.
+\bibitem[LDJMX]{LDJMX} P.~Li, J.~Duan, S.~Jia, K.~M\o lmer and Y.~Xiao, \emph{Quantum trajectory of a spin oscillator, continuous retrodiction beyond the Heisenberg uncertainty relation}, preprint (2026). \href{https://arxiv.org/abs/2611.08104}{arXiv:2611.08104}.
 \bibitem[LS]{LS} E.~Lehrer and E.~Shmaya, \emph{A qualitative approach to quantum probability}, Proc. R. Soc. A \textbf{462} (2006), 2331--2344. \href{https://doi.org/10.1098/rspa.2006.1672}{doi:10.1098/rspa.2006.1672}.
 \bibitem[Lu]{Lu} G.~L\"uders, \emph{\"Uber die Zustands\"anderung durch den Me\ss proze\ss}, Ann. Physik \textbf{443} (1950), 322--328. \href{https://doi.org/10.1002/andp.19504430510}{doi:10.1002/andp.19504430510}.
 \bibitem[MGM]{MGM} L.~Masanes, T.~D.~Galley and M.~P.~M\"uller, \emph{The measurement postulates of quantum mechanics are operationally redundant}, Nature Commun. \textbf{10} (2019), 1361. \href{https://doi.org/10.1038/s41467-019-09348-x}{doi:10.1038/s41467-019-09348-x}.

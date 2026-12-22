@@ -1,4 +1,4 @@
-Run: 2026-12-22 04:47 UTC, Python 3.13.18 (standard library only)
+Run: 2026-12-22 19:40 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B born_rule_check.py
 PASS A Q: A1 to A3 on 150 triples
@@ -9,29 +9,24 @@ PASS B Q: B1 to B3 on 100 pairs of returns
 PASS B Q(i): B1 to B3 on 100 pairs of returns
 PASS B quaternions: B1 to B3 on 100 pairs of returns
 PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
-PASS C1 Q: the return through e+w and e+w lambda, 100 cases
-PASS C1 Q(i): the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions: the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions, second involution: the return through e+w and e+w lambda, 100 cases
-PASS C2 Q: Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 Q(i): Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 quaternions: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C Q: Lemma 2.4 for N = 2 and N = 3, 60 unit scalars
+PASS C Q(i): Lemma 2.4 for N = 2 and N = 3, 60 unit scalars
+PASS C quaternions: Lemma 2.4 for N = 2 and N = 3, 60 unit scalars
 PASS D Q: D1 to D3, 100 cases
 PASS D Q(i): D1 to D3, 100 cases
 PASS D quaternions: D1 to D3, 100 cases
 PASS D quaternions, second involution: D1 to D3, 100 cases
-PASS E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
+PASS E  Theorem 4: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
 PASS A4: P_y P_z P_x = P_y P_x exactly when (1) holds, 60 implied states and 60 others
-PASS R  Section 1: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5
+PASS R  Section 7: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5
 PASS F1 (R1): the integer is increasing in pi and negative for detours; ties that break when a return follows
 PASS F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
-PASS F3 (R3): no detour beats staying for the 3-adic value, and one of R_y, R_y' ties with I
 PASS F4 (R4): chi separates a return from its reverse, and is trivial on single returns
 PASS F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
 PASS F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
-PASS G  Remark 16: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
+PASS G  Remark 3.1: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
 
-29 checks, 0 failed
+24 checks, 0 failed
 exit code 0
 
 $ python3 -I -B born_rule_check.py --mutate
@@ -43,38 +38,31 @@ PASS B Q: B1 to B3 on 100 pairs of returns
 PASS B Q(i): B1 to B3 on 100 pairs of returns
 PASS B quaternions: B1 to B3 on 100 pairs of returns
 PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
-PASS C1 Q: the return through e+w and e+w lambda, 100 cases
-PASS C1 Q(i): the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions: the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions, second involution: the return through e+w and e+w lambda, 100 cases
-PASS C2 Q: Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 Q(i): Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 quaternions: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C Q: Lemma 2.4 for N = 2 and N = 3, 60 unit scalars
+PASS C Q(i): Lemma 2.4 for N = 2 and N = 3, 60 unit scalars
+PASS C quaternions: Lemma 2.4 for N = 2 and N = 3, 60 unit scalars
 PASS D Q: D1 to D3, 100 cases
 PASS D Q(i): D1 to D3, 100 cases
 PASS D quaternions: D1 to D3, 100 cases
 PASS D quaternions, second involution: D1 to D3, 100 cases
-PASS E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
+PASS E  Theorem 4: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
 PASS A4: P_y P_z P_x = P_y P_x exactly when (1) holds, 60 implied states and 60 others
-PASS R  Section 1: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5
+PASS R  Section 7: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5
 PASS F1 (R1): the integer is increasing in pi and negative for detours; ties that break when a return follows
 PASS F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
-PASS F3 (R3): no detour beats staying for the 3-adic value, and one of R_y, R_y' ties with I
 PASS F4 (R4): chi separates a return from its reverse, and is trivial on single returns
 PASS F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
 PASS F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
-PASS G  Remark 16: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
+PASS G  Remark 3.1: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
 detected (9) with its two factors interchanged
 detected tau of U followed by V taken as tau_U tau_V
-detected the amplitude in C1 with its factors in the opposite order
 detected nu in place of its image under the involution in Step 1
 detected a tie of returns of weight 16/25 and 2/5 for the integer ranking
-detected the 3-adic claim for v_1^2 + 2 v_2^2 + 3 v_3^2 + 3 v_4^2
-detected equal probabilities for e_1 and e_3 in the example of Section 1
+detected equal probabilities for e_1 and e_3 in the example of Section 7
 detected the chain law for 3p^2-2p^3
-detected the weight 1/2 for the detour in Remark 16
+detected the weight 1/2 for the detour in Remark 3.1
 detected sigma_1(p) alone small at y and at y'
 
-29 checks, 0 failed
-10 altered claims, 0 missed
+24 checks, 0 failed
+8 altered claims, 0 missed
 exit code 0

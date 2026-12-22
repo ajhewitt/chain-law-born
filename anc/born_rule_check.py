@@ -7,27 +7,26 @@ Scalars. A rational quaternion a+bi+cj+dk; the rational numbers and Q(i) are ins
 are used: conjugation, and x -> j conj(x) j^-1, for which not every value of the form is central.
 Numbers a+b sqrt2 have a class of their own.
 
-A  Implied states (Sections 2.2 and 3.4).
-     A1  if z is what the exclusion of b leaves of x and u excludes b, then (9) holds, and so (1);
-     A2  z satisfies (1) for u and v if and only if v - z q(z)^-1 Phi(z,v) is orthogonal to u, and
-         then z is what the exclusion of that vector leaves of v;
+A  Implied states (Sections 2.2 and 2.6).
+     A1  if u excludes b, then what the exclusion of b leaves of v is implied between v and u, and
+         (9) holds, and so (1);
+     A2  z satisfies (1) for u and v if and only if v - z q(z)^-1 Phi(z,v), what the exclusion of z
+         leaves of v, is orthogonal to u; and then z is what the exclusion of that vector leaves of v;
      A3  (1) for u and v is (1) for v and u;
      A4  for the projections on the rays, (1) is P_y P_z P_x = P_y P_x.
-B  Amplitudes (Sections 2.2 and 3.3).
+B  Amplitudes (Sections 2.2 and 2.5).
      B1  tau does not depend on the vectors chosen for the states between the ends;
      B2  tau of U followed by V is tau_V tau_U, and pi(U) = |tau_U|^2;
      B3  inserting an implied state does not change tau.
-C  Returns (Section 3.4).
-     C1  the return through e+w and e+w lambda has the amplitude stated there;
-     C2  the return of Lemma 10 has the amplitude zeta (cos h)^(2N), for N = 2 and N = 3.
-D  Scalars (Section 3.8).
+C  Returns (Section 2.6): the return of Lemma 2.4 has the amplitude zeta (cos h)^(2N), for N = 2 and N = 3.
+D  Scalars (Section 4.4).
      D1  R_y has the amplitude 1/(1+s), y' is the ray of e - w s^-1, and q(w s^-1) = s^-1;
      D2  the return of Step 1 has the amplitude stated there;
      D3  the values of the form in Step 3.
-E  Two observers (proof of Theorem 5): the two values at x and y.
-R  The example of Section 1 with r = (1,1,1) and a = (1,1,-1).
-F  Each rule is needed (Section 4), one part for each rule.
-G  A second system (Remark 16): the weights 1/10, 4/10 and 1/4, and the implied state.
+E  Two observers (proof of Theorem 4): the two values at x and y.
+R  The example of Section 7 with r = (1,1,1) and a = (1,1,-1).
+F  Each rule is needed (Section 6): the rankings for (R1), (R2), (R4) and (R5).
+G  A second system (Remark 3.1): the weights 1/10, 4/10 and 1/4, and the implied state.
 
 Run:  python3 -I -B born_rule_check.py            (all checks must pass)
       python3 -I -B born_rule_check.py --mutate   (every altered claim must be detected)
@@ -215,26 +214,7 @@ def nonzero(kind):
 
 
 # ------------------------------------------------------------------ C, D
-def part_c1(kind, f, n=100):
-    e = unit(0, f.n)
-    ok = rev = True
-    m = 0
-    while m < n:
-        w, l = (ZERO,) + vector(kind, f)[1:], number(kind)
-        if not any(w):
-            continue
-        s, ls = f.q(w), f.star(l)
-        x, y, z = ONE + ls * s * l, ONE + ls * s, ONE + s
-        if not (x and y and z):
-            continue
-        m += 1
-        got = f.tau([e, plus(e, w), plus(e, scale(w, l)), e])
-        ok &= got == x.inv() * y * z.inv()
-        rev &= got == z.inv() * y * x.inv()
-    return ok, rev
-
-
-def part_c2(kind, n=60):
+def part_c(kind, n=60):
     """N = 2: q(w) = 1 and tan 45 = 1. N = 3: q(w) = 3, so that the unit vector is w/sqrt3, with
     tan 30 = 1/sqrt3 and tan 60 = sqrt3."""
     ok = True
@@ -443,38 +423,6 @@ def part_f2():
     return shape and chain, f3(born4(x, y)) == f3(born4(x, z)) * f3(born4(z, y))
 
 
-def exponent3(x):
-    """exponent of 3 in a rational number that is not 0"""
-    k, a, b = 0, x.numerator, x.denominator
-    while a % 3 == 0:
-        a, k = a // 3, k + 1
-    while b % 3 == 0:
-        b, k = b // 3, k - 1
-    return k
-
-
-def part_f3(d=(1, 1, 3, 3), n=1500):
-    """|Phi(u,v)|^2 <= |q(u)| |q(v)| for the 3-adic absolute value, and one of R_y, R_y' ties with I"""
-    form = lambda u, v: sum(c * x * y for c, x, y in zip(d, u, v))
-    vec = lambda: tuple(Fr(rnd.randint(-9, 9), rnd.choice((1, 1, 2, 3, 9))) for _ in d)
-    ok, strict, tied = True, 0, 0
-    for _ in range(n):
-        u, v = vec(), vec()
-        if not (form(u, u) and form(v, v) and form(u, v)):
-            continue
-        slack = 2 * exponent3(form(u, v)) - exponent3(form(u, u)) - exponent3(form(v, v))
-        ok &= slack >= 0
-        strict += slack > 0
-        s = form((0,) + v[1:], (0,) + v[1:])                                     # q(w) for w = v - v_1 e_1
-        if s:
-            ok &= max(-exponent3(1 + s), -exponent3(1 + 1 / s)) <= max(0, -exponent3(s), exponent3(s))
-            tied += min(abs(exponent3(1 + s)), abs(exponent3(1 + 1 / s))) == 0
-            ok &= min(abs(exponent3(1 + s)), abs(exponent3(1 + 1 / s))) == 0
-    y = (1, 1, 0, 0)
-    ok &= exponent3(Fr(form(y, y))) == 0
-    return ok and strict > 100 and tied > 100
-
-
 def order_at_2_plus_i(z):
     """exponent of the prime 2+i in a number of Q(i)"""
     den = z.c[0].denominator * z.c[1].denominator
@@ -554,41 +502,36 @@ for kind, f in FORMS:
 for kind, f in FORMS:
     b1, b2, b3, _ = part_b(kind, f)
     check(f"B {kind}: B1 to B3 on 100 pairs of returns", b1 and b2 and b3)
-for kind, f in FORMS:
-    check(f"C1 {kind}: the return through e+w and e+w lambda, 100 cases", part_c1(kind, f)[0])
 for kind in ("Q", "Q(i)", "quaternions"):
-    check(f"C2 {kind}: Lemma 10 for N = 2 and N = 3, 60 unit scalars", part_c2(kind))
+    check(f"C {kind}: Lemma 2.4 for N = 2 and N = 3, 60 unit scalars", part_c(kind))
 for kind, f in FORMS:
     d1, d2, d3, _ = part_d(kind, f)
     check(f"D {kind}: D1 to D3, 100 cases", d1 and d2 and d3)
-check("E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other", part_e())
+check("E  Theorem 4: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other", part_e())
 check("A4: P_y P_z P_x = P_y P_x exactly when (1) holds, 60 implied states and 60 others", part_a4())
 example, same_probability = part_r()
-check("R  Section 1: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5", example)
+check("R  Section 7: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5", example)
 f1, tie_after = part_f1()
 check("F1 (R1): the integer is increasing in pi and negative for detours; ties that break when a return follows",
       f1 and not tie_after)
 shape, multiplicative = part_f2()
 check("F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law",
       shape and not multiplicative)
-check("F3 (R3): no detour beats staying for the 3-adic value, and one of R_y, R_y' ties with I", part_f3())
 check("F4 (R4): chi separates a return from its reverse, and is trivial on single returns", part_f4())
 f5, small = part_f5()
 check("F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states", f5)
 check("F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>", small)
-check("G  Remark 16: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a", part_g())
+check("G  Remark 3.1: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a", part_g())
 
 if MUTATE:
     kind, f = FORMS[2]
     altered("(9) with its two factors interchanged", part_a(kind, f)[3])
     altered("tau of U followed by V taken as tau_U tau_V", part_b(kind, f)[3])
-    altered("the amplitude in C1 with its factors in the opposite order", part_c1(*FORMS[3])[1])
     altered("nu in place of its image under the involution in Step 1", part_d(kind, f)[3])
     altered("a tie of returns of weight 16/25 and 2/5 for the integer ranking", tie_after)
-    altered("the 3-adic claim for v_1^2 + 2 v_2^2 + 3 v_3^2 + 3 v_4^2", part_f3((1, 2, 3, 3)))
-    altered("equal probabilities for e_1 and e_3 in the example of Section 1", same_probability)
+    altered("equal probabilities for e_1 and e_3 in the example of Section 7", same_probability)
     altered("the chain law for 3p^2-2p^3", multiplicative)
-    altered("the weight 1/2 for the detour in Remark 16", part_g(Fr(1, 2)))
+    altered("the weight 1/2 for the detour in Remark 3.1", part_g(Fr(1, 2)))
     altered("sigma_1(p) alone small at y and at y'",
             all((S(Fr(1, 10 ** 6)) - v).sign(1) > 0 for v in
                 (lambda p: (p, S(1) - p))(born2((S(1), S(0)), (S(1), S(1, 1) * S(1, 1) * S(1, 1))))))
