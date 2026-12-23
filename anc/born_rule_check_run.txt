@@ -1,4 +1,4 @@
-Run: 2026-12-22 21:22 UTC, Python 3.13.18 (standard library only)
+Run: 2026-12-23 01:58 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B born_rule_check.py
 PASS A Q: A1 to A3 on 150 triples
@@ -12,6 +12,9 @@ PASS B Q: B1 to B3 on 100 pairs of returns
 PASS B Q(i): B1 to B3 on 100 pairs of returns
 PASS B quaternions: B1 to B3 on 100 pairs of returns
 PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
+PASS C Q: C1; of 150 pairs of returns 0 cannot be exchanged, and 0 returns differ from their reverse
+PASS C Q(i): C1; of 150 pairs of returns 0 cannot be exchanged, and 102 returns differ from their reverse
+PASS C quaternions: C1; of 150 pairs of returns 72 cannot be exchanged, and 104 returns differ from their reverse
 PASS D Q: D1 to D3, 100 cases
 PASS D Q(i): D1 to D3, 100 cases
 PASS D quaternions: D1 to D3, 100 cases
@@ -28,7 +31,7 @@ PASS F6 (R6): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for diffe
 PASS F6 (R6): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
 PASS G  Remark 3.3: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
 
-26 checks, 0 failed
+29 checks, 0 failed
 exit code 0
 
 $ python3 -I -B born_rule_check.py --mutate
@@ -43,6 +46,9 @@ PASS B Q: B1 to B3 on 100 pairs of returns
 PASS B Q(i): B1 to B3 on 100 pairs of returns
 PASS B quaternions: B1 to B3 on 100 pairs of returns
 PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
+PASS C Q: C1; of 150 pairs of returns 0 cannot be exchanged, and 0 returns differ from their reverse
+PASS C Q(i): C1; of 150 pairs of returns 0 cannot be exchanged, and 102 returns differ from their reverse
+PASS C quaternions: C1; of 150 pairs of returns 72 cannot be exchanged, and 104 returns differ from their reverse
 PASS D Q: D1 to D3, 100 cases
 PASS D Q(i): D1 to D3, 100 cases
 PASS D quaternions: D1 to D3, 100 cases
@@ -60,6 +66,8 @@ PASS F6 (R6): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)
 PASS G  Remark 3.3: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
 detected (13) with its two factors interchanged
 detected tau of U followed by V taken as tau_U tau_V
+detected any two returns can be exchanged over the quaternions
+detected every return over Q(i) has the amplitude of its reverse
 detected nu in place of its image under the involution in Step 1
 detected (12) with the square root of 1+delta left out
 detected a turned step of the same weight as before
@@ -69,6 +77,6 @@ detected the chain law for 3p^2-2p^3
 detected the weight 1/2 for the detour in Remark 3.3
 detected sigma_1(p) alone small at y and at y'
 
-26 checks, 0 failed
-10 altered claims, 0 missed
+29 checks, 0 failed
+12 altered claims, 0 missed
 exit code 0

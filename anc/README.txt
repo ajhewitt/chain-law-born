@@ -22,6 +22,8 @@ Statement map
   Section 4.1, projections     A4: (1) is P_y P_z P_x = P_y P_x.
   Section 4.1, amplitudes      B1 to B3: they do not depend on representatives, they multiply when one
                                return follows another, and implied states do not change them.
+  Corollary 2                  C1, C2: the amplitude of the return in its proof and of a return read
+                               backwards; exchange and reverse over Q, Q(i) and the quaternions.
   Lemma 4.4                    N1: the six moves in its proof with (12), and the two inequalities.
   Lemma 4.5                    N2: the implied states in part (i) of its proof.
   Section 4.6, equation (13)   A1.
@@ -37,8 +39,9 @@ folder:
   python3 -I -B born_rule_check.py
   python3 -I -B born_rule_check.py --mutate
 
-With --mutate it also runs ten altered versions of the claims it checks: interchanged factors in (13)
-and in the product of two amplitudes, a missing involution in Step 1, a missing square root in (12), a
-turned step without loss, an order that is not kept, two probabilities that are not equal, the chain law
-for 3p^2-2p^3, a wrong weight in Remark 3.3, and one embedding in place of two. Each must be detected;
-the recorded run includes this.
+With --mutate it also runs twelve altered versions of the claims it checks: interchanged factors in (13)
+and in the product of two amplitudes, returns over the quaternions that can always be exchanged, returns
+over Q(i) that always equal their reverse, a missing involution in Step 1, a missing square root in (12),
+a turned step without loss, an order that is not kept, two probabilities that are not equal, the chain
+law for 3p^2-2p^3, a wrong weight in Remark 3.3, and one embedding in place of two. Each must be
+detected; the recorded run includes this.

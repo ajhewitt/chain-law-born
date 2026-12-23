@@ -23,6 +23,12 @@ B  Amplitudes (Sections 4.1, 4.4 and 4.6).
      B1  tau does not depend on the vectors chosen for the states between the ends;
      B2  tau of U followed by V is tau_V tau_U, and pi(U) = |tau_U|^2;
      B3  inserting an implied state does not change tau.
+C  Which numbers (Corollary 2), over Q, Q(i) and the rational quaternions, in dimension four.
+     C1  the amplitude of (a, <e+s>, <e+t>, a) in the proof, and that a return read backwards has the
+         conjugate amplitude;
+     C2  over Q and Q(i) the amplitudes of any two returns commute, over the quaternions some do not;
+         over Q the amplitude of a return is that of its reverse, over Q(i) and the quaternions some
+         are not.
 N  Nothing has to be cancelled (Section 4.5).
      N1  the six moves in the proof of Lemma 4.4, with (12), and the two inequalities for the angles;
      N2  the three implied states in part (i) of the proof of Lemma 4.5.
@@ -218,6 +224,20 @@ def nonzero(kind):
         x = number(kind)
         if x:
             return x
+
+
+def part_c(kind, n=150):
+    f, e, value, swapped, turned_round = Form(conjugation, [ONE] * 4), unit(0, 4), True, 0, 0
+    for _ in range(n):
+        s, t = (ZERO,) + vector(kind, f)[1:], (ZERO,) + vector(kind, f)[1:]
+        if ONE + f.phi(t, s):
+            U = [e, plus(e, s), plus(e, t), e]
+            value &= f.tau(U) == (ONE + f.phi(t, s)) * (ONE + f.q(s)).inv() * (ONE + f.q(t)).inv()
+        U, V = walk(kind, f, e, rnd.randint(1, 3)), walk(kind, f, e, rnd.randint(1, 3))
+        value &= f.tau(U[::-1]) == f.tau(U).conj()
+        swapped += f.tau(U + V[1:]) != f.tau(V + U[1:])
+        turned_round += f.tau(U) != f.tau(U[::-1])
+    return value, swapped, turned_round
 
 
 # ------------------------------------------------------------------ T, N
@@ -590,6 +610,10 @@ for kind, f in FORMS[:3]:
 for kind, f in FORMS:
     b1, b2, b3, _ = part_b(kind, f)
     check(f"B {kind}: B1 to B3 on 100 pairs of returns", b1 and b2 and b3)
+numbers = {kind: part_c(kind) for kind in ("Q", "Q(i)", "quaternions")}
+for kind, (value, swapped, turned_round) in numbers.items():
+    check(f"C {kind}: C1; of 150 pairs of returns {swapped} cannot be exchanged, and {turned_round} returns differ "
+          "from their reverse", value and (swapped > 0) == (kind == "quaternions") and (turned_round > 0) == (kind != "Q"))
 for kind, f in FORMS:
     d1, d2, d3, _ = part_d(kind, f)
     check(f"D {kind}: D1 to D3, 100 cases", d1 and d2 and d3)
@@ -615,6 +639,8 @@ if MUTATE:
     kind, f = FORMS[2]
     altered("(13) with its two factors interchanged", part_a(kind, f)[3])
     altered("tau of U followed by V taken as tau_U tau_V", part_b(kind, f)[3])
+    altered("any two returns can be exchanged over the quaternions", numbers["quaternions"][1] == 0)
+    altered("every return over Q(i) has the amplitude of its reverse", numbers["Q(i)"][2] == 0)
     altered("nu in place of its image under the involution in Step 1", part_d(kind, f)[3])
     altered("(12) with the square root of 1+delta left out", part_n1(root=False))
     altered("a turned step of the same weight as before", part_t(*FORMS[0])[1])
