@@ -1,36 +1,37 @@
-Run: 2026-12-22 03:33 UTC, Python 3.13.18 (standard library only)
+Run: 2026-12-23 01:58 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B born_rule_check.py
 PASS A Q: A1 to A3 on 150 triples
 PASS A Q(i): A1 to A3 on 150 triples
 PASS A quaternions: A1 to A3 on 150 triples
 PASS A quaternions, second involution: A1 to A3 on 150 triples
+PASS T Q: T1 and T2, 100 cases
+PASS T Q(i): T1 and T2, 100 cases
+PASS T quaternions: T1 and T2, 100 cases
 PASS B Q: B1 to B3 on 100 pairs of returns
 PASS B Q(i): B1 to B3 on 100 pairs of returns
 PASS B quaternions: B1 to B3 on 100 pairs of returns
 PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
-PASS C1 Q: the return through e+w and e+w lambda, 100 cases
-PASS C1 Q(i): the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions: the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions, second involution: the return through e+w and e+w lambda, 100 cases
-PASS C2 Q: Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 Q(i): Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 quaternions: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C Q: C1; of 150 pairs of returns 0 cannot be exchanged, and 0 returns differ from their reverse
+PASS C Q(i): C1; of 150 pairs of returns 0 cannot be exchanged, and 102 returns differ from their reverse
+PASS C quaternions: C1; of 150 pairs of returns 72 cannot be exchanged, and 104 returns differ from their reverse
 PASS D Q: D1 to D3, 100 cases
 PASS D Q(i): D1 to D3, 100 cases
 PASS D quaternions: D1 to D3, 100 cases
 PASS D quaternions, second involution: D1 to D3, 100 cases
-PASS E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
-PASS F1 (R1): the ranking by pi exp(-k) satisfies (R2), 600 cases, and k is additive on returns
-PASS F1 (R1): equal products; PR ties with QR for R = (x,w,x,a) and not for R = (x,a)
-PASS F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
-PASS F3 (R3): on every line one alternative has weight at most 1/2
-PASS F4 (R4): chi separates a return from its reverse, and is trivial on single returns
-PASS F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
-PASS F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
-PASS G  Remark 16: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
+PASS N1: the six moves of Lemma 4.4 and the two inequalities, 200 cases
+PASS N2: the implied states in part (i) of Lemma 4.5, 200 cases
+PASS E  Section 5.6: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
+PASS A4: P_y P_z P_x = P_y P_x exactly when (1) holds, 60 implied states and 60 others
+PASS R  Sections 2.2 and 7: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5
+PASS F1 (R1): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
+PASS F4 (R4): the values 3/4, 1/2, 1/32 and 3/16; both images of p are below 1, and near 1 for near states
+PASS F5 (R5): p < 1 for different states over polynomials in t; powers of (1+t^2)^-2 stay above 1/2
+PASS F6 (R6): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
+PASS F6 (R6): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
+PASS G  Remark 3.3: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
 
-28 checks, 0 failed
+29 checks, 0 failed
 exit code 0
 
 $ python3 -I -B born_rule_check.py --mutate
@@ -38,40 +39,44 @@ PASS A Q: A1 to A3 on 150 triples
 PASS A Q(i): A1 to A3 on 150 triples
 PASS A quaternions: A1 to A3 on 150 triples
 PASS A quaternions, second involution: A1 to A3 on 150 triples
+PASS T Q: T1 and T2, 100 cases
+PASS T Q(i): T1 and T2, 100 cases
+PASS T quaternions: T1 and T2, 100 cases
 PASS B Q: B1 to B3 on 100 pairs of returns
 PASS B Q(i): B1 to B3 on 100 pairs of returns
 PASS B quaternions: B1 to B3 on 100 pairs of returns
 PASS B quaternions, second involution: B1 to B3 on 100 pairs of returns
-PASS C1 Q: the return through e+w and e+w lambda, 100 cases
-PASS C1 Q(i): the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions: the return through e+w and e+w lambda, 100 cases
-PASS C1 quaternions, second involution: the return through e+w and e+w lambda, 100 cases
-PASS C2 Q: Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 Q(i): Lemma 10 for N = 2 and N = 3, 60 unit scalars
-PASS C2 quaternions: Lemma 10 for N = 2 and N = 3, 60 unit scalars
+PASS C Q: C1; of 150 pairs of returns 0 cannot be exchanged, and 0 returns differ from their reverse
+PASS C Q(i): C1; of 150 pairs of returns 0 cannot be exchanged, and 102 returns differ from their reverse
+PASS C quaternions: C1; of 150 pairs of returns 72 cannot be exchanged, and 104 returns differ from their reverse
 PASS D Q: D1 to D3, 100 cases
 PASS D Q(i): D1 to D3, 100 cases
 PASS D quaternions: D1 to D3, 100 cases
 PASS D quaternions, second involution: D1 to D3, 100 cases
-PASS E  Theorem 5: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
-PASS F1 (R1): the ranking by pi exp(-k) satisfies (R2), 600 cases, and k is additive on returns
-PASS F1 (R1): equal products; PR ties with QR for R = (x,w,x,a) and not for R = (x,a)
-PASS F2 (R2): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
-PASS F3 (R3): on every line one alternative has weight at most 1/2
-PASS F4 (R4): chi separates a return from its reverse, and is trivial on single returns
-PASS F5 (R5): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
-PASS F5 (R5): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
-PASS G  Remark 16: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
-detected (9) with its two factors interchanged
+PASS N1: the six moves of Lemma 4.4 and the two inequalities, 200 cases
+PASS N2: the implied states in part (i) of Lemma 4.5, 200 cases
+PASS E  Section 5.6: p(a,x) = 1/(4+2 sqrt2), below 1/2 for one embedding and above it for the other
+PASS A4: P_y P_z P_x = P_y P_x exactly when (1) holds, 60 implied states and 60 others
+PASS R  Sections 2.2 and 7: amplitudes 1/3, 1/3, -1/3; e_1 and e_2 implied; probabilities 1, 1, 1/5
+PASS F1 (R1): 3p^2-2p^3 is increasing, takes 1-p to one minus its value, and breaks the chain law
+PASS F4 (R4): the values 3/4, 1/2, 1/32 and 3/16; both images of p are below 1, and near 1 for near states
+PASS F5 (R5): p < 1 for different states over polynomials in t; powers of (1+t^2)^-2 stay above 1/2
+PASS F6 (R6): sigma_1(p) sigma_2(p) obeys the chain law and is below 1 for different states
+PASS F6 (R6): both alternatives have values below 10^-9 at y = <e_1 + w(1+sqrt2)^20>
+PASS G  Remark 3.3: 1/10 = 4/10 times 1/4, and u x u is implied between r x a and a x a
+detected (13) with its two factors interchanged
 detected tau of U followed by V taken as tau_U tau_V
-detected the amplitude in C1 with its factors in the opposite order
+detected any two returns can be exchanged over the quaternions
+detected every return over Q(i) has the amplitude of its reverse
 detected nu in place of its image under the involution in Step 1
-detected (R2) if all turns are counted, also those that meet a
-detected a tie of P(x,a) and Q(x,a)
+detected (12) with the square root of 1+delta left out
+detected a turned step of the same weight as before
+detected the order by the sum of the two images kept after a detour W
+detected equal probabilities for e_1 and e_3 in the example of Section 2.2
 detected the chain law for 3p^2-2p^3
-detected the weight 1/2 for the detour in Remark 16
+detected the weight 1/2 for the detour in Remark 3.3
 detected sigma_1(p) alone small at y and at y'
 
-28 checks, 0 failed
-9 altered claims, 0 missed
+29 checks, 0 failed
+12 altered claims, 0 missed
 exit code 0
